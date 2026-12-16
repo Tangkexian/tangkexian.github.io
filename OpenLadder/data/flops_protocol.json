@@ -1,0 +1,71 @@
+{
+  "id": "cost-tree-shared-packed-profile-no-lm-head-v1",
+  "description": "Model forward/backward and optimizer arithmetic, excluding the LM-head forward/backward projection and untied LM-head AdamW update, and including feature-specific operators.",
+  "tree_invariant": "Each non-leaf cost equals the sum of its children; each operation is counted once.",
+  "included": [
+    "attention projections and masked attention core",
+    "dense, routed and shared FFNs and router",
+    "feature-specific operators",
+    "Muon matrix and scalar operations",
+    "Adam scalar updates for token embeddings and normalization parameters (excluding untied LM head)"
+  ],
+  "excluded": {
+    "lm_head": [
+      "LM-head forward/backward projection (6*T*H*V)",
+      "untied LM-head AdamW update (20*H*V*U)"
+    ],
+    "other": [
+      "communication",
+      "I/O",
+      "evaluation",
+      "kernel-specific overhead"
+    ]
+  },
+  "symbols": {
+    "T": "training input tokens",
+    "S": "sequence length, 16384",
+    "H": "hidden size",
+    "L": "Transformer layer count",
+    "Q": "total query projection width",
+    "K": "total key/value projection width",
+    "E": "number of routed experts per MoE layer",
+    "k": "activated routed experts per token",
+    "F_d": "dense FFN width",
+    "F_e": "individual routed-expert FFN width",
+    "F_s": "shared FFN width",
+    "L_dense": "dense layer count",
+    "L_moe": "MoE layer count",
+    "V": "vocabulary size",
+    "U": "optimizer steps",
+    "m,n": "Muon matrix dimensions after Q/K/V split and TP partition, ordered m <= n"
+  },
+  "baseline_formulas": {
+    "attention_projections": "6*T*H*L*(2*Q+2*K)",
+    "attention_core": "12*Q*(T/S)*sum_over_layers(weighted_mean_allowed_causal_pairs_per_sample)",
+    "dense_ffn": "18*T*H*L_dense*F_d",
+    "routed_ffn": "18*T*H*L_moe*k*F_e",
+    "shared_ffn": "18*T*H*L_moe*F_s",
+    "router": "6*T*H*E*L_moe",
+    "adam_scalar_per_parameter_step": 20,
+    "muon_ns_gemm_per_matrix_iteration": "4*m^2*n+2*m^3",
+    "muon_ns_scalar_per_matrix_iteration": "2*m*n+3*m^2",
+    "muon_update_scalar_per_parameter_step": 13,
+    "muon_baseline_iterations": 5
+  },
+  "attention_reference": {
+    "profile": "packed_16k.npz",
+    "sha256": "2a0141f7aa5250559a2e0eee79db9df20509d777384794b096b50328a799dfe3",
+    "sequences": 6104,
+    "input_tokens": 100007936,
+    "usage": "One shared packed-document distribution across all model scales; source-level means combined with training mixture weights. No independent per-scale resampling is claimed.",
+    "full_pairs": "ell*(ell+1)/2",
+    "sliding_pairs": "r*(r+1)/2+(ell-r)*w; r=min(ell,w), w=512"
+  },
+  "scalar_costs": "Adam and optimizer-update scalar costs are arithmetic approximations, not measured kernel timings.",
+  "accounting_scope": "Excluding the LM-head forward/backward pass and its untied AdamW update is the official default reporting convention used for all baseline and feature EG inputs.",
+  "input_precision": "Full-precision FLOPs and loss values from the supplied audited computation, not transcribed display-rounded values.",
+  "excluded_formulas": {
+    "lm_head_forward_backward": "6*T*H*V",
+    "lm_head_adam_update": "20*H*V*U"
+  }
+}

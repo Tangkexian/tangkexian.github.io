@@ -1,0 +1,193 @@
+{
+  "verified_on": "2026-12-05",
+  "sources": [
+    {
+      "id": "polar_express",
+      "authors": "Amsel, N., Persson, D., Musco, C., & Gower, R. M.",
+      "year": "2025",
+      "title": "The Polar Express: Optimal Matrix Sign Methods and Their Application to the Muon Algorithm",
+      "venue": "arXiv:2505.16932",
+      "url": "https://arxiv.org/abs/2505.16932"
+    },
+    {
+      "id": "olmo_ladder",
+      "authors": "Bhagia, A., Liu, J., Wettig, A., et al.",
+      "year": "2024",
+      "title": "Establishing Task Scaling Laws via Compute-Efficient Model Ladders",
+      "venue": "arXiv:2412.04403",
+      "url": "https://arxiv.org/abs/2412.04403"
+    },
+    {
+      "id": "lr_horizons",
+      "authors": "Bjorck, J., Benhaim, A., Chaudhary, V., Wei, F., & Song, X.",
+      "year": "2024",
+      "title": "Scaling Optimal LR Across Token Horizons",
+      "venue": "arXiv:2409.19913",
+      "url": "https://arxiv.org/abs/2409.19913"
+    },
+    {
+      "id": "engram",
+      "authors": "Cheng, X., Tian, R., Zeng, W., et al.",
+      "year": "2026",
+      "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+      "venue": "arXiv:2601.07372",
+      "url": "https://arxiv.org/abs/2601.07372"
+    },
+    {
+      "id": "sandwich",
+      "authors": "Ding, M., Yang, Z., Hong, W., et al.",
+      "year": "2021",
+      "title": "CogView: Mastering Text-to-Image Generation via Transformers",
+      "venue": "arXiv:2105.13290",
+      "url": "https://arxiv.org/abs/2105.13290"
+    },
+    {
+      "id": "overtraining",
+      "authors": "Gadre, S. Y., Smyrnis, G., Shankar, V., et al.",
+      "year": "2024",
+      "title": "Language models scale reliably with over-training and on downstream tasks",
+      "venue": "arXiv:2403.08540",
+      "url": "https://arxiv.org/abs/2403.08540"
+    },
+    {
+      "id": "marin",
+      "authors": "Hall, D., Ahmed, A., Chou, C., et al.",
+      "year": "2025",
+      "title": "Introducing Marin: An Open Lab for Building Foundation Models",
+      "venue": "Marin Community Blog",
+      "url": "https://marin.community/blog/2025/05/19/announcement/"
+    },
+    {
+      "id": "chinchilla",
+      "authors": "Hoffmann, J., Borgeaud, S., Mensch, A., et al.",
+      "year": "2022",
+      "title": "Training Compute-Optimal Large Language Models",
+      "venue": "arXiv:2203.15556",
+      "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+      "id": "modded_nanogpt",
+      "authors": "Jordan, K., et al.",
+      "year": "2024",
+      "title": "Modded-NanoGPT: Speedrunning the NanoGPT Baseline",
+      "venue": "GitHub repository",
+      "url": "https://github.com/KellerJordan/modded-nanogpt"
+    },
+    {
+      "id": "nanogpt",
+      "authors": "Karpathy, A.",
+      "year": "2022",
+      "title": "nanoGPT",
+      "venue": "GitHub repository",
+      "url": "https://github.com/karpathy/nanoGPT"
+    },
+    {
+      "id": "attnres",
+      "authors": "Kimi Team",
+      "year": "2026a",
+      "title": "Attention Residuals",
+      "venue": "arXiv:2603.15031",
+      "url": "https://arxiv.org/abs/2603.15031"
+    },
+    {
+      "id": "qb",
+      "authors": "Kimi Team",
+      "year": "2026b",
+      "title": "Kimi K3: Open Frontier Intelligence",
+      "venue": "arXiv:2607.24653",
+      "url": "https://arxiv.org/abs/2607.24653"
+    },
+    {
+      "id": "datadecide",
+      "authors": "Magnusson, I., Tai, N., Bogin, B., et al.",
+      "year": "2025",
+      "title": "DataDecide: How to Predict Best Pretraining Data with Small Experiments",
+      "venue": "ICML 2025 / arXiv:2504.11393",
+      "url": "https://arxiv.org/abs/2504.11393"
+    },
+    {
+      "id": "data_constrained",
+      "authors": "Muennighoff, N., Rush, A. M., Barak, B., et al.",
+      "year": "2023",
+      "title": "Scaling Data-Constrained Language Models",
+      "venue": "arXiv:2305.16264",
+      "url": "https://arxiv.org/abs/2305.16264"
+    },
+    {
+      "id": "nexttransformer",
+      "authors": "NextTransformer Contributors",
+      "year": "2026",
+      "title": "NextTransformer: An Open Framework and Fair Benchmark for Next-Generation Transformer Architectures",
+      "venue": "GitHub repository",
+      "url": "https://github.com/Interactive-Active-AI/NextTransformer"
+    },
+    {
+      "id": "megatron_qb",
+      "authors": "NVIDIA Megatron-Core",
+      "year": "",
+      "title": "Megatron-Core MoE Documentation: Quantile Balancing",
+      "venue": "GitHub repository",
+      "url": "https://github.com/NVIDIA/Megatron-LM/blob/main/megatron/core/transformer/moe/README.md"
+    },
+    {
+      "id": "gated_attention",
+      "authors": "Qiu, Z., Wang, Z., Zheng, B., et al.",
+      "year": "2025",
+      "title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
+      "venue": "arXiv:2505.06708",
+      "url": "https://arxiv.org/abs/2505.06708"
+    },
+    {
+      "id": "epfl_optimizers",
+      "authors": "Semenov, A., Pagliardini, M., & Jaggi, M.",
+      "year": "2025",
+      "title": "Benchmarking Optimizers for Large Language Model Pretraining",
+      "venue": "arXiv:2509.01440",
+      "url": "https://arxiv.org/abs/2509.01440"
+    },
+    {
+      "id": "mai_thinking_1",
+      "authors": "The Microsoft AI Team",
+      "year": "2026",
+      "title": "MAI-Thinking-1: Building a Hill-Climbing Machine",
+      "venue": "Technical Report, Microsoft AI",
+      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf"
+    },
+    {
+      "id": "smelt",
+      "authors": "Wang, S., Zhang, G., Luo, K., et al.",
+      "year": "2026",
+      "title": "SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers",
+      "venue": "arXiv:2609.01343",
+      "url": "https://arxiv.org/abs/2609.01343"
+    },
+    {
+      "id": "mhc",
+      "authors": "Xie, Z., Wei, Y., Cao, H., et al.",
+      "year": "2025",
+      "title": "mHC: Manifold-Constrained Hyper-Connections",
+      "venue": "arXiv:2512.24880",
+      "url": "https://arxiv.org/abs/2512.24880"
+    },
+    {
+      "id": "hyper_connections",
+      "authors": "Zhu, D., Huang, H., Huang, Z., et al.",
+      "year": "2024",
+      "title": "Hyper-Connections",
+      "venue": "arXiv:2409.19606",
+      "url": "https://arxiv.org/abs/2409.19606"
+    }
+  ],
+  "verified_feature_labels": {
+    "AttnRes": "Block Attention Residuals",
+    "Engramlr1x": "Engram with memory learning-rate multiplier 1×",
+    "GatedAttn": "Gated Attention",
+    "Loop": "Looped Transformer (SMELT Middle-Loop)",
+    "Polar5": "Polar Express, 5 polynomial iterations",
+    "Polar8": "Polar Express, 8 polynomial iterations",
+    "QB": "Quantile Balancing",
+    "SandwichNorm": "Sandwich Norm",
+    "iHC": "Identity-residual Hyper-Connections (implementation variant)",
+    "mHC": "Manifold-Constrained Hyper-Connections"
+  }
+}

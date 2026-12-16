@@ -1,0 +1,445 @@
+{
+  "method": "Stage one: per-size four-decimal final IID, 1% window, unconstrained log-LR/log-GBS quadratic minimum. Stage two: equal-weight OLS of ln(GBS*) and ln(LR*) against ln(n).",
+  "n_definition": "n=N/(1e9 parameters), using nominal model-size labels 1, 2.5, 5, 9 as before",
+  "anchor_kind": "continuous independent quadratic minima; no GPU rounding, best-measured or bounded minimum substituted",
+  "snapshot_9B": "2026-11-30T17:29:14.142472+08:00",
+  "snapshot_1B_2p5B_5B": "2026-11-10T12:53:57.255761+08:00",
+  "anchors": [
+    {
+      "model": "1B",
+      "nominal_model_billions": 1.0,
+      "gbs": 57.18814682218674,
+      "peak_lr": 0.004828781764362015,
+      "predicted_iid": 1.7778924434202463,
+      "input_count": 44,
+      "selected_count": 44,
+      "surface_rmse": 0.0005092723760787299,
+      "inside_observed_hull": true
+    },
+    {
+      "model": "2.5B",
+      "nominal_model_billions": 2.5,
+      "gbs": 111.64176227022081,
+      "peak_lr": 0.003976880399465383,
+      "predicted_iid": 1.5716637333306902,
+      "input_count": 64,
+      "selected_count": 62,
+      "surface_rmse": 0.00034474209888998955,
+      "inside_observed_hull": true
+    },
+    {
+      "model": "5B",
+      "nominal_model_billions": 5.0,
+      "gbs": 145.46690500425598,
+      "peak_lr": 0.0027489267662104823,
+      "predicted_iid": 1.4463139440723258,
+      "input_count": 25,
+      "selected_count": 25,
+      "surface_rmse": 0.00031697317396773786,
+      "inside_observed_hull": false
+    },
+    {
+      "model": "9B",
+      "nominal_model_billions": 9.0,
+      "gbs": 222.53044920606706,
+      "peak_lr": 0.0022725838425717445,
+      "predicted_iid": 1.3383584083421762,
+      "input_count": 21,
+      "selected_count": 20,
+      "surface_rmse": 0.0003221748817150668,
+      "inside_observed_hull": true
+    }
+  ],
+  "four_scale_law": {
+    "scale_count": 4,
+    "weighting": "equal weight per model scale",
+    "n_definition": "nominal model-size label / 1e9 parameters",
+    "input_sizes_billions": [
+      1.0,
+      2.5,
+      5.0,
+      9.0
+    ],
+    "log_gbs_intercept": 4.080075308324072,
+    "gbs_amplitude": 59.14992416381446,
+    "gbs_exponent": 0.5984292089626381,
+    "log_lr_intercept": -5.289804468490179,
+    "lr_amplitude": 0.005042746179072722,
+    "lr_exponent": -0.35668007866232815,
+    "log_rmse_gbs_lr": [
+      0.05654798367452963,
+      0.05270835313151998
+    ],
+    "log_r_squared_gbs_lr": [
+      0.9868535690427265,
+      0.9684482063861419
+    ],
+    "normal_equation_max_error": 5.447474902670045e-15,
+    "independent_closed_form_verified": true,
+    "residual_df_per_target": 2
+  },
+  "previous_three_scale_law": {
+    "scale_count": 3,
+    "weighting": "equal weight per model scale",
+    "n_definition": "nominal model-size label / 1e9 parameters",
+    "input_sizes_billions": [
+      1.0,
+      2.5,
+      5.0
+    ],
+    "log_gbs_intercept": 4.085553175201091,
+    "gbs_amplitude": 59.47482865348966,
+    "gbs_exponent": 0.5879217978653725,
+    "log_lr_intercept": -5.2970288454366266,
+    "lr_amplitude": 0.005006446758057024,
+    "lr_exponent": -0.34282258628397627,
+    "log_rmse_gbs_lr": [
+      0.06457717585653998,
+      0.05951348527325059
+    ],
+    "log_r_squared_gbs_lr": [
+      0.9729820335981517,
+      0.9351371411645202
+    ],
+    "normal_equation_max_error": 2.6645352591003757e-15,
+    "independent_closed_form_verified": true,
+    "residual_df_per_target": 1
+  },
+  "stage_one_vs_N_law": [
+    {
+      "model": "1B",
+      "nominal_model_billions": 1.0,
+      "gbs": 57.18814682218674,
+      "peak_lr": 0.004828781764362015,
+      "predicted_iid": 1.7778924434202463,
+      "input_count": 44,
+      "selected_count": 44,
+      "surface_rmse": 0.0005092723760787299,
+      "inside_observed_hull": true,
+      "N_law_gbs": 59.14992416381446,
+      "N_law_peak_lr": 0.005042746179072722,
+      "N_law_gbs_error_percent": 3.4303915245363914,
+      "N_law_lr_error_percent": 4.431022670973328,
+      "N_law_point_surface_iid": 1.7779183530401557,
+      "N_law_point_surface_iid_penalty": 2.5909619909336712e-05
+    },
+    {
+      "model": "2.5B",
+      "nominal_model_billions": 2.5,
+      "gbs": 111.64176227022081,
+      "peak_lr": 0.003976880399465383,
+      "predicted_iid": 1.5716637333306902,
+      "input_count": 64,
+      "selected_count": 62,
+      "surface_rmse": 0.00034474209888998955,
+      "inside_observed_hull": true,
+      "N_law_gbs": 102.35124192980614,
+      "N_law_peak_lr": 0.003636887233525123,
+      "N_law_gbs_error_percent": -8.321724909651318,
+      "N_law_lr_error_percent": -8.549242918795485,
+      "N_law_point_surface_iid": 1.5717290085305595,
+      "N_law_point_surface_iid_penalty": 6.527519986931907e-05
+    },
+    {
+      "model": "5B",
+      "nominal_model_billions": 5.0,
+      "gbs": 145.46690500425598,
+      "peak_lr": 0.0027489267662104823,
+      "predicted_iid": 1.4463139440723258,
+      "input_count": 25,
+      "selected_count": 25,
+      "surface_rmse": 0.00031697317396773786,
+      "inside_observed_hull": false,
+      "N_law_gbs": 154.96665506091293,
+      "N_law_peak_lr": 0.00284026219269384,
+      "N_law_gbs_error_percent": 6.530523252955045,
+      "N_law_lr_error_percent": 3.3225849304551636,
+      "N_law_point_surface_iid": 1.4463402377480357,
+      "N_law_point_surface_iid_penalty": 2.6293675709831987e-05
+    },
+    {
+      "model": "9B",
+      "nominal_model_billions": 9.0,
+      "gbs": 222.53044920606706,
+      "peak_lr": 0.0022725838425717445,
+      "predicted_iid": 1.3383584083421762,
+      "input_count": 21,
+      "selected_count": 20,
+      "surface_rmse": 0.0003221748817150668,
+      "inside_observed_hull": true,
+      "N_law_gbs": 220.29304308968076,
+      "N_law_peak_lr": 0.0023030735925512642,
+      "N_law_gbs_error_percent": -1.0054381880631569,
+      "N_law_lr_error_percent": 1.3416336686181918,
+      "N_law_point_surface_iid": 1.3383626458276487,
+      "N_law_point_surface_iid_penalty": 4.237485472513569e-06
+    }
+  ],
+  "predictions": [
+    {
+      "nominal_model_billions": 1.0,
+      "status": "trend_fit_at_observed_scale",
+      "gbs": 59.14992416381446,
+      "peak_lr": 0.005042746179072722,
+      "old_three_scale_gbs": 59.47482865348966,
+      "old_three_scale_lr": 0.005006446758057024,
+      "gbs_change_percent": -0.5462890722529812,
+      "lr_change_percent": 0.7250535713234196
+    },
+    {
+      "nominal_model_billions": 2.5,
+      "status": "trend_fit_at_observed_scale",
+      "gbs": 102.35124192980614,
+      "peak_lr": 0.003636887233525123,
+      "old_three_scale_gbs": 101.92736682246253,
+      "old_three_scale_lr": 0.0036568469061511438,
+      "gbs_change_percent": 0.41585996043820295,
+      "lr_change_percent": -0.545816468073812
+    },
+    {
+      "nominal_model_billions": 5.0,
+      "status": "trend_fit_at_observed_scale",
+      "gbs": 154.96665506091293,
+      "peak_lr": 0.00284026219269384,
+      "old_three_scale_gbs": 153.2049865765474,
+      "old_three_scale_lr": 0.002883413299844951,
+      "gbs_change_percent": 1.1498767264245036,
+      "lr_change_percent": -1.4965286854101478
+    },
+    {
+      "nominal_model_billions": 9.0,
+      "status": "trend_fit_at_observed_scale",
+      "gbs": 220.29304308968076,
+      "peak_lr": 0.0023030735925512642,
+      "old_three_scale_gbs": 216.44779766158726,
+      "old_three_scale_lr": 0.002357185261216454,
+      "gbs_change_percent": 1.7765232400772657,
+      "lr_change_percent": -2.295605252396027
+    },
+    {
+      "nominal_model_billions": 13.0,
+      "status": "extrapolated_candidate",
+      "gbs": 274.5177503997815,
+      "peak_lr": 0.00201997366037077,
+      "old_three_scale_gbs": 268.68583914479086,
+      "old_three_scale_lr": 0.0020779957784560384,
+      "gbs_change_percent": 2.1705316787640205,
+      "lr_change_percent": -2.792215397491271
+    },
+    {
+      "nominal_model_billions": 25.0,
+      "status": "extrapolated_candidate",
+      "gbs": 405.9965337277503,
+      "peak_lr": 0.0015997412990414331,
+      "old_three_scale_gbs": 394.6504503387564,
+      "old_three_scale_lr": 0.0016606732598010085,
+      "gbs_change_percent": 2.87497033875288,
+      "lr_change_percent": -3.6691119339680722
+    }
+  ],
+  "leave_one_scale_out": [
+    {
+      "held_model": "1B",
+      "law": {
+        "scale_count": 3,
+        "weighting": "equal weight per model scale",
+        "n_definition": "nominal model-size label / 1e9 parameters",
+        "input_sizes_billions": [
+          2.5,
+          5.0,
+          9.0
+        ],
+        "log_gbs_intercept": 4.192985679090522,
+        "gbs_amplitude": 66.22020839277543,
+        "gbs_exponent": 0.5338504500409573,
+        "log_lr_intercept": -5.144663504231725,
+        "lr_amplitude": 0.005830435950980884,
+        "lr_exponent": -0.4396930320064866,
+        "log_rmse_gbs_lr": [
+          0.05113629095208421,
+          0.031305319470615135
+        ],
+        "log_r_squared_gbs_lr": [
+          0.9676079676604858,
+          0.98184075828187
+        ],
+        "normal_equation_max_error": 7.817700652236136e-15,
+        "independent_closed_form_verified": true,
+        "residual_df_per_target": 1
+      },
+      "held_prediction": {
+        "gbs": 66.22020839277543,
+        "peak_lr": 0.005830435950980884
+      }
+    },
+    {
+      "held_model": "2.5B",
+      "law": {
+        "scale_count": 3,
+        "weighting": "equal weight per model scale",
+        "n_definition": "nominal model-size label / 1e9 parameters",
+        "input_sizes_billions": [
+          1.0,
+          5.0,
+          9.0
+        ],
+        "log_gbs_intercept": 4.0360925391830955,
+        "gbs_amplitude": 56.60472935250139,
+        "gbs_exponent": 0.6102672849375465,
+        "log_lr_intercept": -5.335045084643572,
+        "lr_amplitude": 0.004819692813239772,
+        "lr_exponent": -0.3445034499134904,
+        "log_rmse_gbs_lr": [
+          0.028063950066361042,
+          0.005156272705496865
+        ],
+        "log_r_squared_gbs_lr": [
+          0.9975544612680489,
+          0.999740371510638
+        ],
+        "normal_equation_max_error": 6.4654439166680224e-15,
+        "independent_closed_form_verified": true,
+        "residual_df_per_target": 1
+      },
+      "held_prediction": {
+        "gbs": 99.01534086254908,
+        "peak_lr": 0.003515018808188009
+      }
+    },
+    {
+      "held_model": "5B",
+      "law": {
+        "scale_count": 3,
+        "weighting": "equal weight per model scale",
+        "n_definition": "nominal model-size label / 1e9 parameters",
+        "input_sizes_billions": [
+          1.0,
+          2.5,
+          9.0
+        ],
+        "log_gbs_intercept": 4.085757050767816,
+        "gbs_amplitude": 59.48695535401422,
+        "gbs_exponent": 0.6132729240215292,
+        "log_lr_intercept": -5.286868832953875,
+        "lr_amplitude": 0.0050575715943174246,
+        "lr_exponent": -0.3490106466440369,
+        "log_rmse_gbs_lr": [
+          0.048020644541941396,
+          0.056405999824150135
+        ],
+        "log_r_squared_gbs_lr": [
+          0.992505976917507,
+          0.9688357335436999
+        ],
+        "normal_equation_max_error": 8.828325799071558e-15,
+        "independent_closed_form_verified": true,
+        "residual_df_per_target": 1
+      },
+      "held_prediction": {
+        "gbs": 159.6177262148527,
+        "peak_lr": 0.002883992098005135
+      }
+    },
+    {
+      "held_model": "9B",
+      "law": {
+        "scale_count": 3,
+        "weighting": "equal weight per model scale",
+        "n_definition": "nominal model-size label / 1e9 parameters",
+        "input_sizes_billions": [
+          1.0,
+          2.5,
+          5.0
+        ],
+        "log_gbs_intercept": 4.085553175201091,
+        "gbs_amplitude": 59.47482865348966,
+        "gbs_exponent": 0.5879217978653725,
+        "log_lr_intercept": -5.2970288454366266,
+        "lr_amplitude": 0.005006446758057024,
+        "lr_exponent": -0.34282258628397627,
+        "log_rmse_gbs_lr": [
+          0.06457717585653998,
+          0.05951348527325059
+        ],
+        "log_r_squared_gbs_lr": [
+          0.9729820335981517,
+          0.9351371411645202
+        ],
+        "normal_equation_max_error": 2.6645352591003757e-15,
+        "independent_closed_form_verified": true,
+        "residual_df_per_target": 1
+      },
+      "held_prediction": {
+        "gbs": 216.44779766158726,
+        "peak_lr": 0.002357185261216454
+      }
+    }
+  ],
+  "controls": {
+    "raw_9B": {
+      "scale_count": 4,
+      "weighting": "equal weight per model scale",
+      "n_definition": "nominal model-size label / 1e9 parameters",
+      "input_sizes_billions": [
+        1.0,
+        2.5,
+        5.0,
+        9.0
+      ],
+      "log_gbs_intercept": 4.08023092309774,
+      "gbs_amplitude": 59.15912948209887,
+      "gbs_exponent": 0.5981307153269879,
+      "log_lr_intercept": -5.28977113685445,
+      "lr_amplitude": 0.005042914264852707,
+      "lr_exponent": -0.3567440139873359,
+      "log_rmse_gbs_lr": [
+        0.056513298961242596,
+        0.05271903646863835
+      ],
+      "log_r_squared_gbs_lr": [
+        0.9868565432031149,
+        0.9684467743599275
+      ],
+      "normal_equation_max_error": 7.105427357601002e-15,
+      "independent_closed_form_verified": true,
+      "residual_df_per_target": 2
+    },
+    "all_21_9B": {
+      "scale_count": 4,
+      "weighting": "equal weight per model scale",
+      "n_definition": "nominal model-size label / 1e9 parameters",
+      "input_sizes_billions": [
+        1.0,
+        2.5,
+        5.0,
+        9.0
+      ],
+      "log_gbs_intercept": 4.074300729256816,
+      "gbs_amplitude": 58.809342554037855,
+      "gbs_exponent": 0.6095057607546998,
+      "log_lr_intercept": -5.293023584724366,
+      "lr_amplitude": 0.005026539093225142,
+      "lr_exponent": -0.35050530691232773,
+      "log_rmse_gbs_lr": [
+        0.058507237545024925,
+        0.051902046574421525
+      ],
+      "log_r_squared_gbs_lr": [
+        0.9864393529223926,
+        0.9683228276521247
+      ],
+      "normal_equation_max_error": 6.217248937900877e-15,
+      "independent_closed_form_verified": true,
+      "residual_df_per_target": 2
+    }
+  },
+  "limits": [
+    "Four fitted anchors provide two residual degrees of freedom per target; the law is an empirical trend rather than a validated universal scaling rule.",
+    "1B/2.5B/5B first-stage surfaces and input snapshots are preserved. This task refits their four minima and does not rescan or refit historical sweeps.",
+    "The 5B continuous minimum at GBS145.47 lies slightly outside its tested hull (maximum GBS144). It remains a candidate as in the earlier fit.",
+    "Per-size curves approximately pool nearby token budgets, distinct streams and, for smaller models, MBS1/2. They are not exact identical-budget/stream experiments.",
+    "N is the nominal total-size label. Token budget and active parameter count covary across sizes, so this fit does not isolate their causal effects.",
+    "13B and 25B predictions are continuous extrapolation candidates. No conditional LR correction is justified merely by rounding their predicted GBS without a fitted size-specific surface.",
+    "No training job is launched or training configuration, data pool, historical report or input file changed."
+  ]
+}

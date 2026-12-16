@@ -1,0 +1,28 @@
+﻿item,detail
+archive_scope,"Frozen membership of the current 1B/2.5B/5B/9B fit, not a live scan or a new fit with later experiments."
+source_dates,1B/2.5B/5B: 2026-11-10 12:53:57 Asia/Shanghai; 9B: 2026-11-30 17:29:14 Asia/Shanghai.
+record_flow,170 target-size snapshot records -> exclude 9 feature records and 7 baseline records without completed training at that snapshot -> 154 complete baselines -> 1% excludes 3 -> 151 stage-one observations -> 4 stage-two anchors.
+scope_extra_record,The original three-size source snapshot also contains one 13B record without training; it is outside these four target scales. The complete source file is preserved locally.
+metric,Use final validation/id/average_loss at the target training step and completed checkpoint; OOD is preserved only for reference and never used in fitting.
+rounding,"Convert raw IID directly with Decimal(str(value)).quantize(Decimal('0.0001'), ROUND_HALF_UP). Do not use the display's optional six-decimal intermediate rounding."
+selection,For each size separately: m_N=min(L_4dp); retain L_4dp <= m_N + 0.01*m_N + 1e-12. The implementation epsilon is only a numerical comparison guard.
+stage1_membership,Passing the 1% threshold and actually entering the primary independent quadratic fit are identical sets; there is no second hidden point filter.
+coordinates,"x=ln(LR/0.004); y=ln(GBS/64). np.log is the natural logarithm. Reference constants are shared numerical coordinates, not model-specific optima."
+stage1_equation,"Lhat=c+b1*x+b2*y+a1*x^2+a2*y^2+d*x*y. Fit [1,x,y,x^2,y^2,x*y] by equal-weight ordinary least squares independently at each model size."
+intercept,The implementation fits target L_4dp-m_N. The absolute c displayed in the coefficient table equals m_N + constant_above_minimum.
+continuous_optimum,"H=[[2*a1,d],[d,2*a2]]; q*=-H^{-1}[b1,b2]. All four primary Hessians are positive definite. Use continuous unconstrained minima for stage two."
+5B_boundary,"The 5B GBS145.4669 minimum is slightly beyond maximum measured GBS144; it remains an extrapolated curve candidate, not a measured optimum."
+stage2_inputs,"Exactly four observations: the continuous independent minima of 1B,2.5B,5B,9B. All 151 raw configurations contribute indirectly through their own surface, not as 151 N-regression observations."
+stage2_equations,"ln(GBS*)=alpha_B+beta_B*ln(n), ln(LR*)=alpha_lr+beta_lr*ln(n). Use equal weight for each of the four sizes."
+n_units,"n is the nominal total-parameter size label in billions: 1,2.5,5,9. It is not active parameter count, token budget D, raw parameter count or FLOPs."
+N_and_D,"Model size, active parameters and token budget covary in this training family. This empirical N fit does not isolate a causal N-only effect."
+cohorts,"Within each size, nearby budgets, distinct ordered training streams and sometimes MBS1/2 are approximately pooled. Matching validation data does not make the training streams identical."
+budget_ranges,"Maximum within-size budget spread: 1B 0.0437063%, 2.5B 0.0162628%, 5B 0.0200273%, 9B 0.0290725%. Cohort tables preserve exact token counts and MBS."
+validation_consistency,"The audited validation manifest and canonical tokenizer file hashes match across all four sizes. Context length16384, seed1234, optimizerMuon, linear LR decay and min LR3e-5 are common."
+rounding_training_configs,"GPU-rounded training choices, measured-best points, 9B's planned GBS224/LR2.28e-3, and 13B/25B extrapolations are not substituted for any of these four stage-two anchors."
+uncertainty,"These are fitted candidates, not newly validated training optima. No repeated-seed uncertainty model was fitted; a high R2 from four anchors is not external validation."
+13B_25B_loss,"The N laws predict GBS and LR, not the loss surface or curvature at 13B/25B. They do not supply absolute IID or the loss penalty of GBS/LR rounding."
+source_configuration_levels,"Local archives retain the as-audited semantic config, current repository YAML bytes, logged runtime YAML bytes and available logged run metadata. A current repository commit is not asserted to be the training commit."
+event_evidence,"Original event paths, recorded event snapshot hashes and weighted IID/OOD checks are retained in the local original audits. Event binaries and model weights are not copied or rescanned."
+reproduction,Run python reproduce.py --verify-manifest from the unpacked archive. NumPy is the only non-standard dependency of this reproduction step; live training directories are not required.
+public_records,"Public lists use stable parameter-level record IDs and aliases; full original filenames, filesystem paths, stream IDs and raw configs remain in the local full provenance archive."

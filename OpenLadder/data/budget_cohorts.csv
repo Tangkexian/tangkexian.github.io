@@ -1,0 +1,12 @@
+﻿model,cohort,training_tokens,micro_batch_size,eligible_count,used_stage1_count
+1B,1B-cohort-1,8996782080,2,28,28
+1B,1B-cohort-2,9000714240,1,16,16
+2.5B,2.5B-cohort-1,22566928384,1,26,25
+2.5B,2.5B-cohort-2,22570598400,1,10,10
+2.5B,2.5B-cohort-3,22570598400,2,28,27
+5B,5B-cohort-1,43194777600,1,10,10
+5B,5B-cohort-2,43203428352,1,15,15
+9B,9B-cohort-1,79799648256,1,3,3
+9B,9B-cohort-2,79800827904,1,6,5
+9B,9B-cohort-3,79817605120,1,6,6
+9B,9B-cohort-4,79822848000,1,6,6

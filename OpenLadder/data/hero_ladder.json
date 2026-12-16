@@ -1,0 +1,170 @@
+{
+  "labels": {
+    "academia": "ACADEMIA",
+    "industry": "INDUSTRY",
+    "ladder_title": "OpenLadder",
+    "axis_title": "Training FLOPs"
+  },
+  "hint": "",
+  "caption": "OpenLadder connects research in academia and pretraining in industry along a scaling ladder across six MoE scales (1B to 25B, 5.6×10¹⁸ to 2.6×10²¹ FLOPs).",
+  "features": [
+    {
+      "key": "mHC",
+      "label": "mHC",
+      "short_label": "mHC",
+      "dot_color": "#ea580c",
+      "chart": "assets/eg_mHC.svg",
+      "cx": 112,
+      "cy": 35,
+      "w": 118,
+      "h": 58,
+      "variant": 0
+    },
+    {
+      "key": "AttnRes",
+      "label": "Attention Residuals",
+      "short_label": "AttnRes",
+      "dot_color": "#ea580c",
+      "chart": "assets/eg_AttnRes.svg",
+      "cx": 336,
+      "cy": 38,
+      "w": 220,
+      "h": 62,
+      "variant": 1
+    },
+    {
+      "key": "Engramlr1x",
+      "label": "Engram",
+      "short_label": "Engram",
+      "dot_color": "#ea580c",
+      "chart": "assets/eg_Engramlr1x.svg",
+      "cx": 572,
+      "cy": 42,
+      "w": 138,
+      "h": 58,
+      "variant": 0
+    },
+    {
+      "key": "Loop",
+      "label": "Loop",
+      "short_label": "Loop",
+      "dot_color": "#ea580c",
+      "chart": "assets/eg_Loop.svg",
+      "cx": 772,
+      "cy": 35,
+      "w": 120,
+      "h": 58,
+      "variant": 1
+    },
+    {
+      "key": "iHC",
+      "label": "iHC",
+      "short_label": "iHC",
+      "dot_color": "#ea580c",
+      "chart": "assets/eg_iHC.svg",
+      "cx": 212,
+      "cy": 91,
+      "w": 116,
+      "h": 56,
+      "variant": 1
+    },
+    {
+      "key": "QB",
+      "label": "Quantile Balancing",
+      "short_label": "QB",
+      "dot_color": "#6b7280",
+      "chart": "assets/eg_QB.svg",
+      "cx": 452,
+      "cy": 108,
+      "w": 214,
+      "h": 62,
+      "variant": 0
+    },
+    {
+      "key": "GatedAttn",
+      "label": "Gated Attention",
+      "short_label": "GatedAttn",
+      "dot_color": "#6b7280",
+      "chart": "assets/eg_GatedAttn.svg",
+      "cx": 681,
+      "cy": 91,
+      "w": 192,
+      "h": 60,
+      "variant": 1
+    },
+    {
+      "key": "SandwichNorm",
+      "label": "Sandwich Norm",
+      "short_label": "Sandwich",
+      "dot_color": "#6b7280",
+      "chart": "assets/eg_SandwichNorm.svg",
+      "cx": 316,
+      "cy": 180,
+      "w": 190,
+      "h": 60,
+      "variant": 0
+    },
+    {
+      "key": "Polar8",
+      "label": "Polar Express",
+      "short_label": "Polar Express",
+      "dot_color": "#6b7280",
+      "chart": "assets/eg_Polar8.svg",
+      "cx": 584,
+      "cy": 178,
+      "w": 186,
+      "h": 60,
+      "variant": 1
+    }
+  ],
+  "rungs": [
+    {
+      "scale": "1B",
+      "active_label": "A90M",
+      "tokens": "9.0B tokens",
+      "enabled": true,
+      "chart": "assets/ladder_eg_1B.svg",
+      "subtitle": "9 features vs. 1B-A90M baseline · IID & OOD EG"
+    },
+    {
+      "scale": "2.5B",
+      "active_label": "A226M",
+      "tokens": "22.6B tokens",
+      "enabled": true,
+      "chart": "assets/ladder_eg_2.5B.svg",
+      "subtitle": "9 features vs. 2.5B-A226M baseline · IID & OOD EG"
+    },
+    {
+      "scale": "5B",
+      "active_label": "A432M",
+      "tokens": "43.2B tokens",
+      "enabled": true,
+      "chart": "assets/ladder_eg_5B.svg",
+      "subtitle": "9 features vs. 5B-A432M baseline · IID & OOD EG"
+    },
+    {
+      "scale": "9B",
+      "active_label": "A798M",
+      "tokens": "79.8B tokens",
+      "enabled": true,
+      "chart": "assets/ladder_eg_9B.svg",
+      "subtitle": "3 methods (mHC, iHC, AttnRes) vs. 9B-A798M baseline · IID & OOD EG"
+    },
+    {
+      "scale": "13B",
+      "active_label": "A1.12B",
+      "tokens": "111.9B tokens",
+      "enabled": true,
+      "chart": "assets/ladder_eg_13B.svg",
+      "subtitle": "3 methods (mHC, iHC, AttnRes) vs. 13B-A1.12B baseline · IID & OOD EG"
+    },
+    {
+      "scale": "25B",
+      "active_label": "A2.04B",
+      "tokens": "203.6B tokens",
+      "enabled": false,
+      "chart": "assets/ladder_eg_25B.svg",
+      "subtitle": "25B-A2.04B baseline anchor · feature comparisons pending"
+    }
+  ]
+}

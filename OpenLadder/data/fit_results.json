@@ -1,0 +1,76 @@
+{
+  "fits": {
+    "iid": {
+      "E": 0.09579221546490346,
+      "A": 1.3712349353683049,
+      "alpha": 0.07066146623383257,
+      "training_points": 6,
+      "compute_min": 5.60131267246669e+18,
+      "compute_max": 2.6187963362261724e+21,
+      "original_loss_rmse": 0.0012928679660329568
+    },
+    "ood": {
+      "E": 0.987614052213894,
+      "A": 0.7964826636658938,
+      "alpha": 0.13420046642376368,
+      "training_points": 6,
+      "compute_min": 5.60131267246669e+18,
+      "compute_max": 2.6187963362261724e+21,
+      "original_loss_rmse": 0.0026849991017392906
+    }
+  },
+  "interior_validation": {
+    "iid": {
+      "folds": [
+        {
+          "held_out_model": "2.5B",
+          "loss_prediction_error": 0.002632650889921262,
+          "relative_compute_error": 0.025577585902156752
+        },
+        {
+          "held_out_model": "5B",
+          "loss_prediction_error": 0.000976819079376856,
+          "relative_compute_error": 0.010283645639908467
+        },
+        {
+          "held_out_model": "9B",
+          "loss_prediction_error": -0.0030493743282342667,
+          "relative_compute_error": -0.03420842797228518
+        },
+        {
+          "held_out_model": "13B",
+          "loss_prediction_error": -0.0006372789349711194,
+          "relative_compute_error": -0.007589749419748326
+        }
+      ],
+      "original_loss_rmse": 0.0020970118297645563,
+      "rms_relative_compute_error_percent": 2.229230309332691
+    },
+    "ood": {
+      "folds": [
+        {
+          "held_out_model": "2.5B",
+          "loss_prediction_error": -0.004980376497988548,
+          "relative_compute_error": -0.03950200869292608
+        },
+        {
+          "held_out_model": "5B",
+          "loss_prediction_error": -0.0017623981218424234,
+          "relative_compute_error": -0.016808557923766343
+        },
+        {
+          "held_out_model": "9B",
+          "loss_prediction_error": 0.0031903033999105546,
+          "relative_compute_error": 0.03685433838758412
+        },
+        {
+          "held_out_model": "13B",
+          "loss_prediction_error": 0.005273864145650897,
+          "relative_compute_error": 0.0680859602733821
+        }
+      ],
+      "original_loss_rmse": 0.0040589985221681614,
+      "rms_relative_compute_error_percent": 4.426306743377524
+    }
+  }
+}

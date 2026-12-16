@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 362" width="640" height="362" role="img" aria-label="2.5B feature Efficiency Gain relative to baseline">
+<defs>
+  <style>
+    .t-title { font: 700 15.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #111827; }
+    .t-sub { font: 400 11.8px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #6b7280; }
+    .t-feat { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+    .t-val { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .t-tick { font: 400 10.8px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #4b5563; font-variant-numeric: tabular-nums; }
+    .t-axis { font: 500 11.2px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #4b5563; }
+    .t-leg { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+    .t-note { font: 400 10.2px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #6b7280; }
+    .t-ph-head { font: 700 17px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #374151; }
+    .t-ph-body { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #6b7280; }
+    .t-ph-stat { font: 600 11.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; fill: #1f2937; font-variant-numeric: tabular-nums; }
+  </style>
+</defs>
+<rect x="0" y="0" width="640" height="362" fill="#ffffff"/>
+<text x="16" y="23" class="t-title">2.5B · Feature EG vs. Baseline</text>
+<text x="16" y="40" class="t-sub">2.5B-A226M · 22.6B tokens · 3.5×10¹⁹ FLOPs</text>
+<rect x="504" y="13" width="11" height="11" rx="2" fill="#1f2937"/>
+<text x="520" y="22.5" class="t-leg">IID</text>
+<rect x="556" y="13" width="11" height="11" rx="2" fill="#ea580c"/>
+<text x="572" y="22.5" class="t-leg">OOD</text>
+<rect x="10" y="90.5" width="606" height="26.5" rx="3" fill="#fafafa"/>
+<rect x="10" y="143.5" width="606" height="26.5" rx="3" fill="#fafafa"/>
+<rect x="10" y="196.5" width="606" height="26.5" rx="3" fill="#fafafa"/>
+<rect x="10" y="249.5" width="606" height="26.5" rx="3" fill="#fafafa"/>
+<line x1="166.06" y1="60" x2="166.06" y2="306.5" stroke="#eef0f3" stroke-width="1"/>
+<text x="166.06" y="320.5" text-anchor="middle" class="t-tick">0.90×</text>
+<line x1="306.67" y1="60" x2="306.67" y2="306.5" stroke="#eef0f3" stroke-width="1"/>
+<text x="306.67" y="320.5" text-anchor="middle" class="t-tick">1.10×</text>
+<line x1="376.97" y1="60" x2="376.97" y2="306.5" stroke="#eef0f3" stroke-width="1"/>
+<text x="376.97" y="320.5" text-anchor="middle" class="t-tick">1.20×</text>
+<line x1="447.27" y1="60" x2="447.27" y2="306.5" stroke="#eef0f3" stroke-width="1"/>
+<text x="447.27" y="320.5" text-anchor="middle" class="t-tick">1.30×</text>
+<line x1="517.58" y1="60" x2="517.58" y2="306.5" stroke="#eef0f3" stroke-width="1"/>
+<text x="517.58" y="320.5" text-anchor="middle" class="t-tick">1.40×</text>
+<line x1="587.88" y1="60" x2="587.88" y2="306.5" stroke="#eef0f3" stroke-width="1"/>
+<text x="587.88" y="320.5" text-anchor="middle" class="t-tick">1.50×</text>
+<line x1="236.36" y1="58" x2="236.36" y2="307.5" stroke="#374151" stroke-width="1.35" stroke-dasharray="4 3"/>
+<text x="236.36" y="320.5" text-anchor="middle" class="t-tick" style="fill:#1a2530;font-weight:700;">1.00×</text>
+<text x="236.36" y="52" text-anchor="middle" class="t-note" style="fill:#334451;font-weight:600;">Baseline</text>
+<text x="140" y="81.25" text-anchor="end" class="t-feat">mHC</text>
+<rect x="236.36" y="67.45" width="189.37" height="8.8" rx="2" fill="#1f2937"/>
+<text x="431.24" y="75.45" text-anchor="start" class="t-val" fill="#1f2937">1.27×</text>
+<rect x="236.36" y="78.25" width="212.99" height="8.8" rx="2" fill="#ea580c"/>
+<text x="454.85" y="86.25" text-anchor="start" class="t-val" fill="#ea580c">1.30×</text>
+<text x="140" y="107.75" text-anchor="end" class="t-feat">iHC</text>
+<rect x="236.36" y="93.95" width="186.94" height="8.8" rx="2" fill="#1f2937"/>
+<text x="428.81" y="101.95" text-anchor="start" class="t-val" fill="#1f2937">1.27×</text>
+<rect x="236.36" y="104.75" width="199.27" height="8.8" rx="2" fill="#ea580c"/>
+<text x="441.13" y="112.75" text-anchor="start" class="t-val" fill="#ea580c">1.28×</text>
+<text x="140" y="134.25" text-anchor="end" class="t-feat">Engram</text>
+<rect x="236.36" y="120.45" width="120.61" height="8.8" rx="2" fill="#1f2937"/>
+<text x="362.47" y="128.45" text-anchor="start" class="t-val" fill="#1f2937">1.17×</text>
+<rect x="236.36" y="131.25" width="63.74" height="8.8" rx="2" fill="#ea580c"/>
+<text x="305.60" y="139.25" text-anchor="start" class="t-val" fill="#ea580c">1.09×</text>
+<text x="140" y="160.75" text-anchor="end" class="t-feat">Attention Residuals</text>
+<rect x="236.36" y="146.95" width="58.45" height="8.8" rx="2" fill="#1f2937"/>
+<text x="300.31" y="154.95" text-anchor="start" class="t-val" fill="#1f2937">1.08×</text>
+<rect x="236.36" y="157.75" width="101.98" height="8.8" rx="2" fill="#ea580c"/>
+<text x="343.85" y="165.75" text-anchor="start" class="t-val" fill="#ea580c">1.15×</text>
+<text x="140" y="187.25" text-anchor="end" class="t-feat">Loop</text>
+<rect x="236.36" y="173.45" width="60.82" height="8.8" rx="2" fill="#1f2937"/>
+<text x="302.68" y="181.45" text-anchor="start" class="t-val" fill="#1f2937">1.09×</text>
+<rect x="236.36" y="184.25" width="39.81" height="8.8" rx="2" fill="#ea580c"/>
+<text x="281.67" y="192.25" text-anchor="start" class="t-val" fill="#ea580c">1.06×</text>
+<text x="140" y="213.75" text-anchor="end" class="t-feat">Sandwich Norm</text>
+<rect x="236.36" y="199.95" width="18.34" height="8.8" rx="2" fill="#1f2937"/>
+<text x="260.21" y="207.95" text-anchor="start" class="t-val" fill="#1f2937">1.03×</text>
+<rect x="214.80" y="210.75" width="21.56" height="8.8" rx="2" fill="#ea580c"/>
+<text x="209.30" y="218.75" text-anchor="end" class="t-val" fill="#ea580c">0.97×</text>
+<text x="140" y="240.25" text-anchor="end" class="t-feat">Quantile Balancing</text>
+<rect x="236.36" y="226.45" width="12.58" height="8.8" rx="2" fill="#1f2937"/>
+<text x="254.45" y="234.45" text-anchor="start" class="t-val" fill="#1f2937">1.02×</text>
+<rect x="219.74" y="237.25" width="16.63" height="8.8" rx="2" fill="#ea580c"/>
+<text x="214.24" y="245.25" text-anchor="end" class="t-val" fill="#ea580c">0.98×</text>
+<text x="140" y="266.75" text-anchor="end" class="t-feat">Gated Attention</text>
+<rect x="231.41" y="252.95" width="4.96" height="8.8" rx="2" fill="#1f2937"/>
+<text x="225.91" y="260.95" text-anchor="end" class="t-val" fill="#1f2937">0.99×</text>
+<rect x="203.75" y="263.75" width="32.61" height="8.8" rx="2" fill="#ea580c"/>
+<text x="198.25" y="271.75" text-anchor="end" class="t-val" fill="#ea580c">0.95×</text>
+<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express · 8</text>
+<rect x="229.94" y="279.45" width="6.42" height="8.8" rx="2" fill="#1f2937"/>
+<text x="224.44" y="287.45" text-anchor="end" class="t-val" fill="#1f2937">0.99×</text>
+<rect x="200.11" y="290.25" width="36.25" height="8.8" rx="2" fill="#ea580c"/>
+<text x="194.61" y="298.25" text-anchor="end" class="t-val" fill="#ea580c">0.95×</text>
+<line x1="152" y1="306.5" x2="616" y2="306.5" stroke="#d1d5db" stroke-width="1"/>
+<text x="384.0" y="335.5" text-anchor="middle" class="t-axis">Efficiency Gain (EG) · &gt; 1.00× beats baseline at equal loss</text>
+</svg>

@@ -1,0 +1,72 @@
+{
+  "description": "Estimated GPU-hours for full OpenLadder baseline training runs, excluding validation, checkpointing, and other auxiliary overhead. Accounted FLOPs include model forward/backward passes and optimizer updates while excluding the LM head.",
+  "default_scale": "1B",
+  "default_gpu": "h800",
+  "scales": [
+    {
+      "id": "1B",
+      "label": "1B",
+      "flops": 5.60131267246669e+18
+    },
+    {
+      "id": "2.5B",
+      "label": "2.5B",
+      "flops": 3.485590899916468e+19
+    },
+    {
+      "id": "5B",
+      "label": "5B",
+      "flops": 1.2320283953496536e+20
+    },
+    {
+      "id": "9B",
+      "label": "9B",
+      "flops": 4.161092705901263e+20
+    },
+    {
+      "id": "13B",
+      "label": "13B",
+      "flops": 8.083704393651537e+20
+    },
+    {
+      "id": "25B",
+      "label": "25B",
+      "flops": 2.6187963362261724e+21
+    },
+    {
+      "id": "all",
+      "label": "All",
+      "flops": 4.006936107388049e+21
+    }
+  ],
+  "gpus": [
+    {
+      "id": "h800",
+      "label": "H800",
+      "hour_decimals": 1,
+      "gpu_hours": {
+        "1B": 14.1,
+        "2.5B": 65.8,
+        "5B": 193.8,
+        "9B": 621.8,
+        "13B": 1208.0,
+        "25B": 3906.5,
+        "all": 6010.0
+      }
+    },
+    {
+      "id": "h20",
+      "label": "H20",
+      "hour_decimals": 1,
+      "gpu_hours": {
+        "1B": 37.3,
+        "2.5B": 176.3,
+        "5B": 642.3,
+        "9B": 1657.4,
+        "13B": 3434.6,
+        "25B": 10190.6,
+        "all": 16138.5
+      }
+    }
+  ]
+}

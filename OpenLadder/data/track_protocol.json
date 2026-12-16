@@ -1,0 +1,1482 @@
+{
+  "description": "All data-repetition experiments keep total input tokens, source weights, tokenizer, context and validation unchanged. Only the training sample repetition changes. The first pass is preserved; later passes deterministically reshuffle each fixed subset.",
+  "ordinary_multi_epoch_factors": [
+    1,
+    1,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    2,
+    2
+  ],
+  "code4x_factors": [
+    1,
+    1,
+    4,
+    4,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "code8x_factors": [
+    1,
+    1,
+    8,
+    8,
+    8,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "unique_definition": "Packed input-sample positions, not deduplicated text tokens. Source counts follow the deterministic native blend rule and decimal-exact mixture weights; current index files were not replayed.",
+  "runs": [
+    {
+      "experiment": "1B-A90M-D9.0B-G32-gbs64-lr5.1178e-3-multi-epoch-Engramlr1x",
+      "model": "1B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code3_math4_stem2",
+      "input_tokens": 8996782080,
+      "unique_input_tokens": 5383110656,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 164736,
+          "unique_samples": 164736
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 54912,
+          "unique_samples": 54912
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 3,
+          "consumed_samples": 109824,
+          "unique_samples": 36608
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 54912,
+          "unique_samples": 18304
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 54912,
+          "unique_samples": 18304
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 4,
+          "consumed_samples": 38438,
+          "unique_samples": 9610
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 19219,
+          "unique_samples": 4805
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 19219,
+          "unique_samples": 4805
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 2,
+          "consumed_samples": 8237,
+          "unique_samples": 4119
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 2,
+          "consumed_samples": 24711,
+          "unique_samples": 12356
+        }
+      ]
+    },
+    {
+      "experiment": "1B-A90M-D9.0B-G32-gbs64-lr5.1178e-3-multi-epoch-code4x-Engramlr1x",
+      "model": "1B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code4x",
+      "input_tokens": 8996782080,
+      "unique_input_tokens": 6297747456,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 164736,
+          "unique_samples": 164736
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 54912,
+          "unique_samples": 54912
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 4,
+          "consumed_samples": 109824,
+          "unique_samples": 27456
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 54912,
+          "unique_samples": 13728
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 54912,
+          "unique_samples": 13728
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 38438,
+          "unique_samples": 38438
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 8237,
+          "unique_samples": 8237
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 24711,
+          "unique_samples": 24711
+        }
+      ]
+    },
+    {
+      "experiment": "1B-A90M-D9.0B-G32-gbs64-lr5.1178e-3-multi-epoch-code8x-Engramlr1x",
+      "model": "1B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code8x",
+      "input_tokens": 8996782080,
+      "unique_input_tokens": 5847908352,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 164736,
+          "unique_samples": 164736
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 54912,
+          "unique_samples": 54912
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 8,
+          "consumed_samples": 109824,
+          "unique_samples": 13728
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 54912,
+          "unique_samples": 6864
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 54912,
+          "unique_samples": 6864
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 38438,
+          "unique_samples": 38438
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 8237,
+          "unique_samples": 8237
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 24711,
+          "unique_samples": 24711
+        }
+      ]
+    },
+    {
+      "experiment": "1B-A90M-D9.0B-G32-gbs64-lr5.1178e-3-multi-epoch",
+      "model": "1B",
+      "feature": "baseline",
+      "repetition_setting": "code3_math4_stem2",
+      "input_tokens": 8996782080,
+      "unique_input_tokens": 5383110656,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 164736,
+          "unique_samples": 164736
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 54912,
+          "unique_samples": 54912
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 3,
+          "consumed_samples": 109824,
+          "unique_samples": 36608
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 54912,
+          "unique_samples": 18304
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 54912,
+          "unique_samples": 18304
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 4,
+          "consumed_samples": 38438,
+          "unique_samples": 9610
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 19219,
+          "unique_samples": 4805
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 19219,
+          "unique_samples": 4805
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 2,
+          "consumed_samples": 8237,
+          "unique_samples": 4119
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 2,
+          "consumed_samples": 24711,
+          "unique_samples": 12356
+        }
+      ]
+    },
+    {
+      "experiment": "1B-A90M-D9.0B-G32-gbs64-lr5.1178e-3-multi-epoch-code4x",
+      "model": "1B",
+      "feature": "baseline",
+      "repetition_setting": "code4x",
+      "input_tokens": 8996782080,
+      "unique_input_tokens": 6297747456,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 164736,
+          "unique_samples": 164736
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 54912,
+          "unique_samples": 54912
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 4,
+          "consumed_samples": 109824,
+          "unique_samples": 27456
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 54912,
+          "unique_samples": 13728
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 54912,
+          "unique_samples": 13728
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 38438,
+          "unique_samples": 38438
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 8237,
+          "unique_samples": 8237
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 24711,
+          "unique_samples": 24711
+        }
+      ]
+    },
+    {
+      "experiment": "1B-A90M-D9.0B-G32-gbs64-lr5.1178e-3-multi-epoch-code8x",
+      "model": "1B",
+      "feature": "baseline",
+      "repetition_setting": "code8x",
+      "input_tokens": 8996782080,
+      "unique_input_tokens": 5847908352,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 164736,
+          "unique_samples": 164736
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 54912,
+          "unique_samples": 54912
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 8,
+          "consumed_samples": 109824,
+          "unique_samples": 13728
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 54912,
+          "unique_samples": 6864
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 54912,
+          "unique_samples": 6864
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 38438,
+          "unique_samples": 38438
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 19219,
+          "unique_samples": 19219
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 8237,
+          "unique_samples": 8237
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 24711,
+          "unique_samples": 24711
+        }
+      ]
+    },
+    {
+      "experiment": "2.5B-A226M-D22.6B-G48-gbs96-lr3.5e-3-multi-epoch-Engramlr1x",
+      "model": "2.5B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code3_math4_stem2",
+      "input_tokens": 22570598400,
+      "unique_input_tokens": 13504741376,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 413280,
+          "unique_samples": 413280
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 137760,
+          "unique_samples": 137760
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 3,
+          "consumed_samples": 275520,
+          "unique_samples": 91840
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 137760,
+          "unique_samples": 45920
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 137760,
+          "unique_samples": 45920
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 4,
+          "consumed_samples": 96432,
+          "unique_samples": 24108
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 48216,
+          "unique_samples": 12054
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 48216,
+          "unique_samples": 12054
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 2,
+          "consumed_samples": 20664,
+          "unique_samples": 10332
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 2,
+          "consumed_samples": 61992,
+          "unique_samples": 30996
+        }
+      ]
+    },
+    {
+      "experiment": "2.5B-A226M-D22.6B-G48-gbs96-lr3.5e-3-multi-epoch-code4x-Engramlr1x",
+      "model": "2.5B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code4x",
+      "input_tokens": 22570598400,
+      "unique_input_tokens": 15799418880,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 413280,
+          "unique_samples": 413280
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 137760,
+          "unique_samples": 137760
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 4,
+          "consumed_samples": 275520,
+          "unique_samples": 68880
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 137760,
+          "unique_samples": 34440
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 137760,
+          "unique_samples": 34440
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 96432,
+          "unique_samples": 96432
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 20664,
+          "unique_samples": 20664
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 61992,
+          "unique_samples": 61992
+        }
+      ]
+    },
+    {
+      "experiment": "2.5B-A226M-D22.6B-G48-gbs96-lr3.5e-3-multi-epoch-code8x-Engramlr1x",
+      "model": "2.5B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code8x",
+      "input_tokens": 22570598400,
+      "unique_input_tokens": 14670888960,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 413280,
+          "unique_samples": 413280
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 137760,
+          "unique_samples": 137760
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 8,
+          "consumed_samples": 275520,
+          "unique_samples": 34440
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 137760,
+          "unique_samples": 17220
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 137760,
+          "unique_samples": 17220
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 96432,
+          "unique_samples": 96432
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 20664,
+          "unique_samples": 20664
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 61992,
+          "unique_samples": 61992
+        }
+      ]
+    },
+    {
+      "experiment": "2.5B-A226M-D22.6B-G48-gbs96-lr3.5e-3-multi-epoch-code8x",
+      "model": "2.5B",
+      "feature": "baseline",
+      "repetition_setting": "code8x",
+      "input_tokens": 22570598400,
+      "unique_input_tokens": 14670888960,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 413280,
+          "unique_samples": 413280
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 137760,
+          "unique_samples": 137760
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 8,
+          "consumed_samples": 275520,
+          "unique_samples": 34440
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 137760,
+          "unique_samples": 17220
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 137760,
+          "unique_samples": 17220
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 96432,
+          "unique_samples": 96432
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 20664,
+          "unique_samples": 20664
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 61992,
+          "unique_samples": 61992
+        }
+      ]
+    },
+    {
+      "experiment": "2.5B-A226M-D22.6B-G48-gbs96-lr3.5e-3-multi-epoch",
+      "model": "2.5B",
+      "feature": "baseline",
+      "repetition_setting": "code3_math4_stem2",
+      "input_tokens": 22570598400,
+      "unique_input_tokens": 13504741376,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 413280,
+          "unique_samples": 413280
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 137760,
+          "unique_samples": 137760
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 3,
+          "consumed_samples": 275520,
+          "unique_samples": 91840
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 137760,
+          "unique_samples": 45920
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 137760,
+          "unique_samples": 45920
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 4,
+          "consumed_samples": 96432,
+          "unique_samples": 24108
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 48216,
+          "unique_samples": 12054
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 48216,
+          "unique_samples": 12054
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 2,
+          "consumed_samples": 20664,
+          "unique_samples": 10332
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 2,
+          "consumed_samples": 61992,
+          "unique_samples": 30996
+        }
+      ]
+    },
+    {
+      "experiment": "2.5B-A226M-D22.6B-G48-gbs96-lr3.5e-3-multi-epoch-code4x",
+      "model": "2.5B",
+      "feature": "baseline",
+      "repetition_setting": "code4x",
+      "input_tokens": 22570598400,
+      "unique_input_tokens": 15799418880,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 413280,
+          "unique_samples": 413280
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 137760,
+          "unique_samples": 137760
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 4,
+          "consumed_samples": 275520,
+          "unique_samples": 68880
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 137760,
+          "unique_samples": 34440
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 137760,
+          "unique_samples": 34440
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 96432,
+          "unique_samples": 96432
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 48216,
+          "unique_samples": 48216
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 20664,
+          "unique_samples": 20664
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 61992,
+          "unique_samples": 61992
+        }
+      ]
+    },
+    {
+      "experiment": "5B-A432M-D43.2B-G144-gbs144-lr2.73e-3-multi-epoch-Engramlr1x",
+      "model": "5B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code3_math4_stem2",
+      "input_tokens": 43203428352,
+      "unique_input_tokens": 25850118144,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 791078,
+          "unique_samples": 791078
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 263693,
+          "unique_samples": 263693
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 3,
+          "consumed_samples": 527385,
+          "unique_samples": 175796
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 263693,
+          "unique_samples": 87898
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 263693,
+          "unique_samples": 87898
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 4,
+          "consumed_samples": 184585,
+          "unique_samples": 46147
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 92293,
+          "unique_samples": 23074
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 92292,
+          "unique_samples": 23074
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 2,
+          "consumed_samples": 39554,
+          "unique_samples": 19777
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 2,
+          "consumed_samples": 118662,
+          "unique_samples": 59331
+        }
+      ]
+    },
+    {
+      "experiment": "5B-A432M-D43.2B-G144-gbs144-lr2.73e-3-multi-epoch",
+      "model": "5B",
+      "feature": "baseline",
+      "repetition_setting": "code3_math4_stem2",
+      "input_tokens": 43203428352,
+      "unique_input_tokens": 25850118144,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 791078,
+          "unique_samples": 791078
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 263693,
+          "unique_samples": 263693
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 3,
+          "consumed_samples": 527385,
+          "unique_samples": 175796
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 263693,
+          "unique_samples": 87898
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 3,
+          "consumed_samples": 263693,
+          "unique_samples": 87898
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 4,
+          "consumed_samples": 184585,
+          "unique_samples": 46147
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 92293,
+          "unique_samples": 23074
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 4,
+          "consumed_samples": 92292,
+          "unique_samples": 23074
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 2,
+          "consumed_samples": 39554,
+          "unique_samples": 19777
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 2,
+          "consumed_samples": 118662,
+          "unique_samples": 59331
+        }
+      ]
+    },
+    {
+      "experiment": "5B-A432M-D43.2B-G144-gbs144-lr2.73e-3-multi-epoch-code4x",
+      "model": "5B",
+      "feature": "baseline",
+      "repetition_setting": "code4x",
+      "input_tokens": 43203428352,
+      "unique_input_tokens": 30242439168,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 791078,
+          "unique_samples": 791078
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 263693,
+          "unique_samples": 263693
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 4,
+          "consumed_samples": 527385,
+          "unique_samples": 131847
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 263693,
+          "unique_samples": 65924
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 263693,
+          "unique_samples": 65924
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 184585,
+          "unique_samples": 184585
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92293,
+          "unique_samples": 92293
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92292,
+          "unique_samples": 92292
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 39554,
+          "unique_samples": 39554
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 118662,
+          "unique_samples": 118662
+        }
+      ]
+    },
+    {
+      "experiment": "5B-A432M-D43.2B-G144-gbs144-lr2.73e-3-multi-epoch-code4x-Engramlr1x",
+      "model": "5B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code4x",
+      "input_tokens": 43203428352,
+      "unique_input_tokens": 30242439168,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 791078,
+          "unique_samples": 791078
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 263693,
+          "unique_samples": 263693
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 4,
+          "consumed_samples": 527385,
+          "unique_samples": 131847
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 263693,
+          "unique_samples": 65924
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 4,
+          "consumed_samples": 263693,
+          "unique_samples": 65924
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 184585,
+          "unique_samples": 184585
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92293,
+          "unique_samples": 92293
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92292,
+          "unique_samples": 92292
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 39554,
+          "unique_samples": 39554
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 118662,
+          "unique_samples": 118662
+        }
+      ]
+    },
+    {
+      "experiment": "5B-A432M-D43.2B-G144-gbs144-lr2.73e-3-multi-epoch-code8x",
+      "model": "5B",
+      "feature": "baseline",
+      "repetition_setting": "code8x",
+      "input_tokens": 43203428352,
+      "unique_input_tokens": 28082257920,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 791078,
+          "unique_samples": 791078
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 263693,
+          "unique_samples": 263693
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 8,
+          "consumed_samples": 527385,
+          "unique_samples": 65924
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 263693,
+          "unique_samples": 32962
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 263693,
+          "unique_samples": 32962
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 184585,
+          "unique_samples": 184585
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92293,
+          "unique_samples": 92293
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92292,
+          "unique_samples": 92292
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 39554,
+          "unique_samples": 39554
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 118662,
+          "unique_samples": 118662
+        }
+      ]
+    },
+    {
+      "experiment": "5B-A432M-D43.2B-G144-gbs144-lr2.73e-3-multi-epoch-code8x-Engramlr1x",
+      "model": "5B",
+      "feature": "Engramlr1x",
+      "repetition_setting": "code8x",
+      "input_tokens": 43203428352,
+      "unique_input_tokens": 28082257920,
+      "sources": [
+        {
+          "source": "climbmix",
+          "weight": 0.3,
+          "repeat_factor": 1,
+          "consumed_samples": 791078,
+          "unique_samples": 791078
+        },
+        {
+          "source": "fineweb_cn",
+          "weight": 0.1,
+          "repeat_factor": 1,
+          "consumed_samples": 263693,
+          "unique_samples": 263693
+        },
+        {
+          "source": "swallow_code",
+          "weight": 0.2,
+          "repeat_factor": 8,
+          "consumed_samples": 527385,
+          "unique_samples": 65924
+        },
+        {
+          "source": "nemotron_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 263693,
+          "unique_samples": 32962
+        },
+        {
+          "source": "megamath_code",
+          "weight": 0.1,
+          "repeat_factor": 8,
+          "consumed_samples": 263693,
+          "unique_samples": 32962
+        },
+        {
+          "source": "nemotron_math",
+          "weight": 0.07,
+          "repeat_factor": 1,
+          "consumed_samples": 184585,
+          "unique_samples": 184585
+        },
+        {
+          "source": "swallow_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92293,
+          "unique_samples": 92293
+        },
+        {
+          "source": "ultradata_math",
+          "weight": 0.035,
+          "repeat_factor": 1,
+          "consumed_samples": 92292,
+          "unique_samples": 92292
+        },
+        {
+          "source": "olmocr_science",
+          "weight": 0.015,
+          "repeat_factor": 1,
+          "consumed_samples": 39554,
+          "unique_samples": 39554
+        },
+        {
+          "source": "nemotron_science",
+          "weight": 0.045,
+          "repeat_factor": 1,
+          "consumed_samples": 118662,
+          "unique_samples": 118662
+        }
+      ]
+    }
+  ]
+}
