@@ -74,6 +74,14 @@
       "url": "https://github.com/KellerJordan/modded-nanogpt"
     },
     {
+      "id": "kaplan",
+      "authors": "Kaplan, J., McCandlish, S., Henighan, T., et al.",
+      "year": "2020",
+      "title": "Scaling Laws for Neural Language Models",
+      "venue": "arXiv:2001.08361",
+      "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
       "id": "nanogpt",
       "authors": "Karpathy, A.",
       "year": "2022",

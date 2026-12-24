@@ -15,8 +15,8 @@
   </style>
 </defs>
 <rect x="0" y="0" width="640" height="232" fill="#ffffff"/>
-<text x="16" y="23" class="t-title">13B · Feature EG vs. Baseline</text>
-<text x="16" y="40" class="t-sub">13B-A1.12B · 111.9B tokens · 8.1×10²⁰ FLOPs</text>
+<text x="16" y="23" class="t-title">Efficiency Gain over the 13B Baseline</text>
+<text x="16" y="40" class="t-sub">13B-A1.12B, 111.9B tokens, 8.1×10²⁰ FLOPs</text>
 <rect x="504" y="13" width="11" height="11" rx="2" fill="#1f2937"/>
 <text x="520" y="22.5" class="t-leg">IID</text>
 <rect x="556" y="13" width="11" height="11" rx="2" fill="#ea580c"/>
@@ -53,5 +53,5 @@
 <rect x="236.36" y="155.00" width="167.29" height="8.8" rx="2" fill="#ea580c"/>
 <text x="409.15" y="163.00" text-anchor="start" class="t-val" fill="#ea580c">1.24×</text>
 <line x1="152" y1="176.0" x2="616" y2="176.0" stroke="#d1d5db" stroke-width="1"/>
-<text x="384.0" y="205.0" text-anchor="middle" class="t-axis">Efficiency Gain (EG) · &gt; 1.00× beats baseline at equal loss</text>
+<text x="384.0" y="205.0" text-anchor="middle" class="t-axis">Efficiency Gain</text>
 </svg>

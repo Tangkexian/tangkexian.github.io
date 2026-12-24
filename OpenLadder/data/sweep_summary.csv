@@ -1,5 +1,5 @@
-﻿model,snapshot_records,pre_filter_excluded,before_1pct,minimum_iid_4dp,cutoff_1pct,excluded_by_1pct,actually_used_stage1,stage2_direct_anchors,snapshot_time
-1B,53,9,44,1.7774,1.795174,0,44,1,2026-11-10T12:53:57.255761+08:00
-2.5B,71,7,64,1.5711,1.586811,2,62,1,2026-11-10T12:53:57.255761+08:00
-5B,25,0,25,1.4462,1.460662,0,25,1,2026-11-10T12:53:57.255761+08:00
-9B,21,0,21,1.3379,1.3512790000000001,1,20,1,2026-11-30T17:29:14.142472+08:00
+﻿model,snapshot_records,pre_filter_excluded,before_1pct,minimum_iid_4dp,cutoff_1pct,excluded_by_1pct,actually_used_stage1,stage2_direct_anchors
+1B,53,9,44,1.7774,1.795174,0,44,1
+2.5B,71,7,64,1.5711,1.586811,2,62,1
+5B,25,0,25,1.4462,1.460662,0,25,1
+9B,21,0,21,1.3379,1.3512790000000001,1,20,1

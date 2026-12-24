@@ -220,9 +220,9 @@
   "packing": "Packed documents with position resets, document-isolated causal masks, EOD loss masked. Sliding/full attention applied within document fragments.",
   "tokenizer": {
     "type": "PreTrainedTokenizerFast",
-    "family": "Hy4-preview",
+    "family": "Hy4",
     "model_vocabulary": 120832,
-    "asset_public_url": "https://huggingface.co/tencent/Hy4-preview",
+    "asset_public_url": "https://huggingface.co/tencent/Hy4",
     "release_note": "The public tokenizer link matches the article. Use the exact tokenizer files pinned by the training release rather than substituting another tokenizer."
   },
   "input_token_semantics": "Input tokens count fixed 16,384-token sequence positions. Mean token cross-entropy uses only unmasked loss positions; EOD and evaluation padding do not contribute to its denominator.",

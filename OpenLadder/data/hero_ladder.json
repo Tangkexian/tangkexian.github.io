@@ -6,7 +6,7 @@
     "axis_title": "Training FLOPs"
   },
   "hint": "",
-  "caption": "OpenLadder connects research in academia and pretraining in industry along a scaling ladder across six MoE scales (1B to 25B, 5.6×10¹⁸ to 2.6×10²¹ FLOPs).",
+  "caption": "OpenLadder connects research in academia and pretraining in industry along a scaling ladder across 6 MoE scales (1B to 25B, 5.6×10¹⁸ to 2.6×10²¹ FLOPs).",
   "features": [
     {
       "key": "mHC",
@@ -124,7 +124,7 @@
       "tokens": "9.0B tokens",
       "enabled": true,
       "chart": "assets/ladder_eg_1B.svg",
-      "subtitle": "9 features vs. 1B-A90M baseline · IID & OOD EG"
+      "subtitle": "IID and OOD EG for 9 features vs. 1B-A90M baseline"
     },
     {
       "scale": "2.5B",
@@ -132,7 +132,7 @@
       "tokens": "22.6B tokens",
       "enabled": true,
       "chart": "assets/ladder_eg_2.5B.svg",
-      "subtitle": "9 features vs. 2.5B-A226M baseline · IID & OOD EG"
+      "subtitle": "IID and OOD EG for 9 features vs. 2.5B-A226M baseline"
     },
     {
       "scale": "5B",
@@ -140,7 +140,7 @@
       "tokens": "43.2B tokens",
       "enabled": true,
       "chart": "assets/ladder_eg_5B.svg",
-      "subtitle": "9 features vs. 5B-A432M baseline · IID & OOD EG"
+      "subtitle": "IID and OOD EG for 9 features vs. 5B-A432M baseline"
     },
     {
       "scale": "9B",
@@ -148,7 +148,7 @@
       "tokens": "79.8B tokens",
       "enabled": true,
       "chart": "assets/ladder_eg_9B.svg",
-      "subtitle": "3 methods (mHC, iHC, AttnRes) vs. 9B-A798M baseline · IID & OOD EG"
+      "subtitle": "IID and OOD EG for 3 methods (mHC, iHC, AttnRes) vs. 9B-A798M baseline"
     },
     {
       "scale": "13B",
@@ -156,7 +156,7 @@
       "tokens": "111.9B tokens",
       "enabled": true,
       "chart": "assets/ladder_eg_13B.svg",
-      "subtitle": "3 methods (mHC, iHC, AttnRes) vs. 13B-A1.12B baseline · IID & OOD EG"
+      "subtitle": "IID and OOD EG for 3 methods (mHC, iHC, AttnRes) vs. 13B-A1.12B baseline"
     },
     {
       "scale": "25B",
@@ -164,7 +164,7 @@
       "tokens": "203.6B tokens",
       "enabled": false,
       "chart": "assets/ladder_eg_25B.svg",
-      "subtitle": "25B-A2.04B baseline anchor · feature comparisons pending"
+      "subtitle": "25B-A2.04B baseline only. Feature comparisons pending."
     }
   ]
 }

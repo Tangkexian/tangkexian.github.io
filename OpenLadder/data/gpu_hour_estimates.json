@@ -1,42 +1,42 @@
 {
-  "description": "Estimated GPU-hours for full OpenLadder baseline training runs, excluding validation, checkpointing, and other auxiliary overhead. Accounted FLOPs include model forward/backward passes and optimizer updates while excluding the LM head.",
+  "description": "The FLOPs column follows the standard MFU convention: forward and backward passes only, including the LM head. This differs from the FLOPs accounting used in the main article.",
   "default_scale": "1B",
   "default_gpu": "h800",
   "scales": [
     {
       "id": "1B",
       "label": "1B",
-      "flops": 5.60131267246669e+18
+      "flops": 9.838424022239478e+18
     },
     {
       "id": "2.5B",
       "label": "2.5B",
-      "flops": 3.485590899916468e+19
+      "flops": 4.8969091924335575e+19
     },
     {
       "id": "5B",
       "label": "5B",
-      "flops": 1.2320283953496536e+20
+      "flops": 1.567308332827907e+20
     },
     {
       "id": "9B",
       "label": "9B",
-      "flops": 4.161092705901263e+20
+      "flops": 4.976917359474764e+20
     },
     {
       "id": "13B",
       "label": "13B",
-      "flops": 8.083704393651537e+20
+      "flops": 9.286429559978548e+20
     },
     {
       "id": "25B",
       "label": "25B",
-      "flops": 2.6187963362261724e+21
+      "flops": 2.866420051904309e+21
     },
     {
       "id": "all",
       "label": "All",
-      "flops": 4.006936107388049e+21
+      "flops": 4.508293093079006e+21
     }
   ],
   "gpus": [
@@ -44,6 +44,15 @@
       "id": "h800",
       "label": "H800",
       "hour_decimals": 1,
+      "mfu_percent": {
+        "1B": 19.55,
+        "2.5B": 20.91,
+        "5B": 22.70,
+        "9B": 22.47,
+        "13B": 21.58,
+        "25B": 20.60,
+        "all": 21.06
+      },
       "gpu_hours": {
         "1B": 14.1,
         "2.5B": 65.8,
@@ -57,15 +66,47 @@
     {
       "id": "h20",
       "label": "H20",
-      "hour_decimals": 1,
+      "hour_decimals": 2,
+      "mfu_percent": {
+        "1B": 54.37,
+        "2.5B": 52.87,
+        "5B": 45.41,
+        "9B": 52.32,
+        "13B": 48.55,
+        "25B": 48.55,
+        "all": 48.88
+      },
       "gpu_hours": {
-        "1B": 37.3,
-        "2.5B": 176.3,
-        "5B": 642.3,
-        "9B": 1657.4,
-        "13B": 3434.6,
-        "25B": 10190.6,
-        "all": 16138.5
+        "1B": 33.96,
+        "2.5B": 173.84,
+        "5B": 647.75,
+        "9B": 1785.35,
+        "13B": 3589.84,
+        "25B": 11080.88,
+        "all": 17311.62
+      }
+    },
+    {
+      "id": "a800",
+      "label": "A800",
+      "hour_decimals": 2,
+      "mfu_percent": {
+        "1B": 33.45,
+        "2.5B": 37.20,
+        "5B": 37.64,
+        "9B": 36.16,
+        "13B": 26.52,
+        "25B": 23.47,
+        "all": 25.51
+      },
+      "gpu_hours": {
+        "1B": 26.1900,
+        "2.5B": 117.1917,
+        "5B": 370.6837,
+        "9B": 1225.4918,
+        "13B": 3117.6846,
+        "25B": 10874.5546,
+        "all": 15731.7964
       }
     }
   ]

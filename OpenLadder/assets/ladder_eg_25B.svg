@@ -15,8 +15,8 @@
   </style>
 </defs>
 <rect x="0" y="0" width="560" height="416" fill="#ffffff"/>
-<text x="16" y="26" class="t-title">25B · Feature EG vs. Baseline</text>
-<text x="16" y="44" class="t-sub">25B-A2.04B · 203.6B tokens · 2.6×10²¹ FLOPs</text>
+<text x="16" y="26" class="t-title">Efficiency Gain over the 25B Baseline</text>
+<text x="16" y="44" class="t-sub">25B-A2.04B, 203.6B tokens, 2.6×10²¹ FLOPs</text>
 <rect x="418" y="15" width="11" height="11" rx="2" fill="#1f2937" opacity="0.45"/>
 <text x="434" y="24.5" class="t-leg" style="fill:#7c8a96;">IID</text>
 <rect x="470" y="15" width="11" height="11" rx="2" fill="#ea580c" opacity="0.45"/>
@@ -28,7 +28,7 @@
 <text x="280" y="191" text-anchor="middle" class="t-ph-body">The baseline scaling anchor is complete at this scale.</text>
 <text x="280" y="211" text-anchor="middle" class="t-ph-body">Per-feature EG evaluations will be added in future updates.</text>
 <line x1="116" y1="234" x2="444" y2="234" stroke="#e6ecf1" stroke-width="1"/>
-<text x="280" y="257" text-anchor="middle" class="t-ph-stat">Baseline loss: IID 1.1833  ·  OOD 1.5049</text>
-<text x="280" y="279" text-anchor="middle" class="t-note" style="font-size:11px;">Recipe: BS 400 · Peak LR 1.60×10⁻³ · 100 TPP</text>
+<text x="280" y="257" text-anchor="middle" class="t-ph-stat">Baseline loss: IID 1.1833, OOD 1.5049</text>
+<text x="280" y="279" text-anchor="middle" class="t-note" style="font-size:11px;">Recipe: BS 400, peak LR 1.60×10⁻³, 100 TPP</text>
 <text x="280" y="384" text-anchor="middle" class="t-axis">Community PRs and large-scale validations at 25B are welcome.</text>
 </svg>

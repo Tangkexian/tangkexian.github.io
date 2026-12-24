@@ -15,8 +15,8 @@
   </style>
 </defs>
 <rect x="0" y="0" width="640" height="362" fill="#ffffff"/>
-<text x="16" y="23" class="t-title">2.5B · Feature EG vs. Baseline</text>
-<text x="16" y="40" class="t-sub">2.5B-A226M · 22.6B tokens · 3.5×10¹⁹ FLOPs</text>
+<text x="16" y="23" class="t-title">Efficiency Gain over the 2.5B Baseline</text>
+<text x="16" y="40" class="t-sub">2.5B-A226M, 22.6B tokens, 3.5×10¹⁹ FLOPs</text>
 <rect x="504" y="13" width="11" height="11" rx="2" fill="#1f2937"/>
 <text x="520" y="22.5" class="t-leg">IID</text>
 <rect x="556" y="13" width="11" height="11" rx="2" fill="#ea580c"/>
@@ -80,11 +80,11 @@
 <text x="225.91" y="260.95" text-anchor="end" class="t-val" fill="#1f2937">0.99×</text>
 <rect x="203.75" y="263.75" width="32.61" height="8.8" rx="2" fill="#ea580c"/>
 <text x="198.25" y="271.75" text-anchor="end" class="t-val" fill="#ea580c">0.95×</text>
-<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express · 8</text>
+<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express (8)</text>
 <rect x="229.94" y="279.45" width="6.42" height="8.8" rx="2" fill="#1f2937"/>
 <text x="224.44" y="287.45" text-anchor="end" class="t-val" fill="#1f2937">0.99×</text>
 <rect x="200.11" y="290.25" width="36.25" height="8.8" rx="2" fill="#ea580c"/>
 <text x="194.61" y="298.25" text-anchor="end" class="t-val" fill="#ea580c">0.95×</text>
 <line x1="152" y1="306.5" x2="616" y2="306.5" stroke="#d1d5db" stroke-width="1"/>
-<text x="384.0" y="335.5" text-anchor="middle" class="t-axis">Efficiency Gain (EG) · &gt; 1.00× beats baseline at equal loss</text>
+<text x="384.0" y="335.5" text-anchor="middle" class="t-axis">Efficiency Gain</text>
 </svg>

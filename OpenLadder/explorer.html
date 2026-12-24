@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-explorer-base="data/explorer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OpenLadder Experiment Explorer: per-step training curves, validation trajectories, and hyperparameter sweeps across 1B to 25B runs.">
+<meta name="theme-color" content="#ffffff">
+<title>OpenLadder · Experiment Explorer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/explorer.css?v=f8f776d4">
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.dataset.embed='1';</script>
+<script src="assets/explorer_chart.js?v=74537045" defer></script>
+<script src="assets/explorer.js?v=8d281a09" defer></script>
+</head>
+<body>
+<div class="exp-app">
+  <header class="exp-topbar">
+    <div class="exp-topbar-left">
+      <button type="button" class="exp-btn exp-btn-icon" id="exp-sidebar-toggle" title="Toggle runs sidebar" aria-label="Toggle runs sidebar">☰</button>
+      <nav class="exp-nav-links" aria-label="Site navigation">
+        <a href="index.html">Article</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="explorer.html" class="is-current">Explorer</a>
+      </nav>
+    </div>
+    <div class="exp-topbar-center">
+      <div class="exp-track-seg" id="exp-tracks" role="group" aria-label="Experiment track">
+        <button type="button" class="exp-track-btn is-active" data-track="features" title="Baseline + 9 feature ablations per scale">Features</button>
+        <button type="button" class="exp-track-btn" data-track="baselines" title="All 6 final baselines across 1B–25B">Baselines</button>
+        <button type="button" class="exp-track-btn" data-track="sweeps" title="Learning-rate and batch-size sweeps">Sweeps</button>
+        <button type="button" class="exp-track-btn" data-track="all" title="All 185 experiments">All</button>
+      </div>
+      <span class="exp-topbar-sep" aria-hidden="true"></span>
+      <div class="exp-scale-chips" id="exp-scale-chips" role="group" aria-label="Model scale"></div>
+    </div>
+  </header>
+
+  <div class="exp-body">
+    <aside class="exp-sidebar" id="exp-sidebar" aria-label="Experiments sidebar">
+      <div class="exp-side-head">
+        <input type="search" id="exp-search" class="exp-search-box" placeholder="Search runs…" aria-label="Search experiments">
+      </div>
+
+      <div class="exp-bulk-bar">
+        <span id="exp-sel-summary">0 / 0</span>
+        <div class="exp-bulk-actions">
+          <button type="button" class="exp-link-btn" id="exp-sel-all">All</button>
+          <button type="button" class="exp-link-btn" id="exp-sel-none">None</button>
+          <button type="button" class="exp-link-btn" id="exp-sel-inv">Invert</button>
+        </div>
+      </div>
+
+      <div class="exp-run-list" id="exp-run-list"></div>
+    </aside>
+
+    <div class="exp-resizer" id="exp-resizer" title="Drag to resize sidebar"></div>
+
+    <main class="exp-main">
+      <div class="exp-ribbon">
+        <div class="exp-tabs" role="tablist" aria-label="Workspace view">
+          <button type="button" class="exp-tab is-active" data-view-tab="charts" role="tab">Charts</button>
+          <button type="button" class="exp-tab" data-view-tab="table" role="tab">Table</button>
+          <button type="button" class="exp-tab" data-view-tab="scatter" role="tab">Scatter</button>
+        </div>
+
+        <div id="exp-chart-controls" class="exp-chart-controls">
+          <input type="search" id="exp-metric-search" class="exp-input-sm exp-metric-search" placeholder="Filter metrics…" aria-label="Filter metrics">
+
+          <div class="exp-ctrl-group">
+            <span class="exp-ctrl-label">X</span>
+            <select id="exp-xaxis" class="exp-select" aria-label="X axis">
+              <option value="step">Step</option>
+              <option value="tokens">Tokens (B)</option>
+              <option value="progress">Progress (%)</option>
+              <option value="flops">FLOPs</option>
+            </select>
+          </div>
+
+          <div class="exp-ctrl-group">
+            <span class="exp-ctrl-label">Smooth</span>
+            <div class="exp-slider-wrap">
+              <input type="range" id="exp-smooth-slider" min="0" max="0.995" step="0.005" value="0.9" aria-label="Smoothing factor">
+              <input type="number" id="exp-smooth-num" class="exp-num-input" value="0.9" step="0.01" aria-label="Smoothing value">
+            </div>
+          </div>
+
+          <div class="exp-more-wrap">
+            <button type="button" class="exp-btn exp-btn-sm" id="exp-more-btn" aria-expanded="false" aria-controls="exp-more-pop" title="Display and axis options">Options ▾</button>
+            <div class="exp-more-pop" id="exp-more-pop" hidden>
+              <div class="exp-pop-row">
+                <label for="exp-smooth-algo">Smooth mode</label>
+                <select id="exp-smooth-algo" class="exp-select" aria-label="Smoothing algorithm">
+                  <option value="ema">EMA</option>
+                  <option value="rolling">Rolling Mean</option>
+                  <option value="gaussian">Gaussian</option>
+                  <option value="none">None</option>
+                </select>
+              </div>
+              <div class="exp-pop-row">
+                <label for="exp-skip-steps">Skip warmup</label>
+                <select id="exp-skip-steps" class="exp-select" title="Ignore initial warmup steps in auto-Y scale" aria-label="Skip initial steps">
+                  <option value="0">0 steps</option>
+                  <option value="50">50</option>
+                  <option value="200" selected>200</option>
+                  <option value="500">500</option>
+                  <option value="1000">1,000</option>
+                </select>
+              </div>
+              <div class="exp-pop-row">
+                <label for="exp-delta-mode">Compare</label>
+                <select id="exp-delta-mode" class="exp-select" title="Relative difference mode" aria-label="Delta mode">
+                  <option value="off">Absolute</option>
+                  <option value="baseline">Δ vs. Baseline</option>
+                  <option value="run">Δ vs. Pinned Run</option>
+                </select>
+              </div>
+              <div class="exp-pop-row">
+                <label for="exp-cols">Columns</label>
+                <select id="exp-cols" class="exp-select" aria-label="Grid columns">
+                  <option value="1">1 col</option>
+                  <option value="2">2 cols</option>
+                  <option value="3" selected>3 cols</option>
+                  <option value="4">4 cols</option>
+                </select>
+              </div>
+              <div class="exp-pop-divider"></div>
+              <div class="exp-pop-section-label">Global X range <span class="exp-pop-unit" id="exp-gx-unit"></span></div>
+              <div class="exp-range-inputs">
+                <input type="number" step="any" id="exp-gx-min" placeholder="auto" aria-label="Global X min">
+                <span class="exp-range-dash">–</span>
+                <input type="number" step="any" id="exp-gx-max" placeholder="auto" aria-label="Global X max">
+              </div>
+              <div class="exp-quick-zoom">
+                <button type="button" class="exp-qzoom-btn" data-global-qzoom="0.5">Last 50%</button>
+                <button type="button" class="exp-qzoom-btn" data-global-qzoom="0.25">Last 25%</button>
+                <button type="button" class="exp-qzoom-btn" data-global-qzoom="0.1">Last 10%</button>
+              </div>
+              <div class="exp-pop-row">
+                <button type="button" class="exp-btn exp-btn-sm" id="exp-gx-reset">Reset Zoom</button>
+                <button type="button" class="exp-btn exp-btn-sm is-primary" id="exp-gx-apply">Apply X</button>
+              </div>
+              <div class="exp-pop-checks">
+                <label class="exp-check-pill is-on" title="Draw translucent raw curve underneath smoothed line"><input type="checkbox" id="exp-show-raw" checked>Raw</label>
+                <label class="exp-check-pill" title="Logarithmic Y axis"><input type="checkbox" id="exp-logy">Log Y</label>
+                <label class="exp-check-pill is-on" title="Guard Y range against isolated spikes"><input type="checkbox" id="exp-clip" checked>Clip</label>
+                <label class="exp-check-pill is-on" title="Synchronize X-axis zoom across all panels"><input type="checkbox" id="exp-sync-x" checked>Sync X</label>
+                <label class="exp-check-pill is-on" title="Synchronize crosshair hover across all panels"><input type="checkbox" id="exp-sync-hover" checked>Sync Hover</label>
+              </div>
+              <div class="exp-pop-foot">
+                <button type="button" class="exp-btn exp-btn-sm" id="exp-toggle-sections" style="width:100%">Expand / Collapse sections</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-banner" id="exp-preview-banner" hidden>
+        <span id="exp-preview-msg"></span>
+        <button type="button" class="exp-btn exp-btn-sm is-primary" id="exp-load-full-btn">Load lossless Float32 for all selected</button>
+      </div>
+
+      <div class="exp-viewport">
+        <div id="exp-charts-view"></div>
+
+        <div id="exp-table-view" hidden>
+          <div class="exp-table-toolbar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="exp-table-scope" class="exp-select" aria-label="Table scope">
+                <option value="selected">Selected runs</option>
+                <option value="filtered">All filtered runs</option>
+              </select>
+              <select id="exp-table-cols" class="exp-select" aria-label="Column group">
+                <option value="summary">Summary &amp; Core Metrics</option>
+                <option value="id_domains">IID Validation Domains (5)</option>
+                <option value="ood_domains">OOD Validation Domains (5)</option>
+                <option value="id_sources">IID Validation Sources (10)</option>
+                <option value="ood_sources">OOD Validation Sources (5)</option>
+              </select>
+              <label class="exp-check-pill"><input type="checkbox" id="exp-table-delta">Δ vs. Same-Scale Baseline</label>
+            </div>
+            <button type="button" class="exp-btn is-primary" id="exp-table-csv">Export CSV</button>
+          </div>
+          <div id="exp-table-container"></div>
+        </div>
+
+        <div id="exp-scatter-view" hidden>
+          <div class="exp-scatter-shell">
+            <div class="exp-scatter-controls">
+              <select id="exp-scatter-scope" class="exp-select" aria-label="Scatter scope">
+                <option value="filtered">All filtered runs</option>
+                <option value="selected">Selected runs only</option>
+              </select>
+              <span class="exp-ctrl-label">X</span>
+              <select id="exp-scatter-x" class="exp-select" aria-label="Scatter X"></select>
+              <label class="exp-check-pill is-on"><input type="checkbox" id="exp-scatter-logx" checked>Log X</label>
+              <span class="exp-ctrl-label">Y</span>
+              <select id="exp-scatter-y" class="exp-select" aria-label="Scatter Y"></select>
+              <label class="exp-check-pill"><input type="checkbox" id="exp-scatter-logy">Log Y</label>
+              <span class="exp-ctrl-label">Color</span>
+              <select id="exp-scatter-color" class="exp-select" aria-label="Scatter color">
+                <option value="gbs">GBS</option>
+                <option value="scale">Scale</option>
+                <option value="feature">Feature</option>
+                <option value="role">Cohort</option>
+              </select>
+            </div>
+            <div class="exp-scatter-canvas-wrap"><canvas id="exp-scatter-canvas"></canvas></div>
+            <div class="exp-scatter-legend" id="exp-scatter-legend"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="exp-tooltip" id="exp-tooltip" hidden></div>
+
+<div class="exp-drawer-backdrop" id="exp-drawer-backdrop" hidden></div>
+<aside class="exp-drawer" id="exp-drawer" aria-label="Run inspector" hidden>
+  <div class="exp-drawer-head">
+    <div>
+      <div class="exp-drawer-title" id="exp-drawer-title"></div>
+      <div class="exp-drawer-sub" id="exp-drawer-sub"></div>
+    </div>
+    <button type="button" class="exp-btn exp-btn-icon" id="exp-drawer-close" aria-label="Close inspector">✕</button>
+  </div>
+  <div class="exp-drawer-body" id="exp-drawer-body"></div>
+</aside>
+
+<div class="exp-modal-backdrop" id="exp-modal-backdrop" hidden>
+  <div class="exp-modal" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
+    <div class="exp-modal-head">
+      <strong id="exp-modal-title"></strong>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="exp-card-sub">Drag box to zoom · Shift+Drag pan · Wheel zoom · Double-click reset</span>
+        <button type="button" class="exp-btn exp-btn-sm" id="exp-modal-png">PNG</button>
+        <button type="button" class="exp-btn exp-btn-sm" id="exp-modal-svg">SVG</button>
+        <button type="button" class="exp-btn exp-btn-sm" id="exp-modal-csv">CSV</button>
+        <button type="button" class="exp-btn exp-btn-icon" id="exp-modal-close" aria-label="Close modal">✕</button>
+      </div>
+    </div>
+    <div class="exp-modal-rangebar">
+      <span class="exp-ctrl-label">X</span>
+      <input type="number" step="any" id="exp-modal-xmin" class="exp-num-input exp-range-num" placeholder="auto" aria-label="Modal X min">
+      <span class="exp-range-dash">–</span>
+      <input type="number" step="any" id="exp-modal-xmax" class="exp-num-input exp-range-num" placeholder="auto" aria-label="Modal X max">
+      <button type="button" class="exp-qzoom-btn" data-modal-qzoom="0.5">Last 50%</button>
+      <button type="button" class="exp-qzoom-btn" data-modal-qzoom="0.25">Last 25%</button>
+      <button type="button" class="exp-qzoom-btn" data-modal-qzoom="0.1">Last 10%</button>
+      <span class="exp-topbar-sep" aria-hidden="true"></span>
+      <span class="exp-ctrl-label">Y</span>
+      <input type="number" step="any" id="exp-modal-ymin" class="exp-num-input exp-range-num" placeholder="auto" aria-label="Modal Y min">
+      <span class="exp-range-dash">–</span>
+      <input type="number" step="any" id="exp-modal-ymax" class="exp-num-input exp-range-num" placeholder="auto" aria-label="Modal Y max">
+      <button type="button" class="exp-btn exp-btn-sm is-primary" id="exp-modal-apply">Apply</button>
+      <button type="button" class="exp-btn exp-btn-sm" id="exp-modal-reset">Reset</button>
+    </div>
+    <div class="exp-modal-canvas-wrap"><canvas id="exp-modal-canvas"></canvas></div>
+    <div class="exp-modal-legend" id="exp-modal-legend"></div>
+  </div>
+</div>
+
+<div class="exp-toast" id="exp-toast" hidden></div>
+</body>
+</html>

@@ -15,8 +15,8 @@
   </style>
 </defs>
 <rect x="0" y="0" width="640" height="362" fill="#ffffff"/>
-<text x="16" y="23" class="t-title">1B · Feature EG vs. Baseline</text>
-<text x="16" y="40" class="t-sub">1B-A90M · 9.0B tokens · 5.6×10¹⁸ FLOPs</text>
+<text x="16" y="23" class="t-title">Efficiency Gain over the 1B Baseline</text>
+<text x="16" y="40" class="t-sub">1B-A90M, 9.0B tokens, 5.6×10¹⁸ FLOPs</text>
 <rect x="504" y="13" width="11" height="11" rx="2" fill="#1f2937"/>
 <text x="520" y="22.5" class="t-leg">IID</text>
 <rect x="556" y="13" width="11" height="11" rx="2" fill="#ea580c"/>
@@ -80,12 +80,12 @@
 <text x="230.85" y="260.95" text-anchor="end" class="t-val" fill="#1f2937">1.00×</text>
 <rect x="236.36" y="263.75" width="2.16" height="8.8" rx="2" fill="#ea580c"/>
 <text x="244.02" y="271.75" text-anchor="start" class="t-val" fill="#ea580c">1.00×</text>
-<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express · 8</text>
+<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express (8)</text>
 <rect x="209.67" y="279.45" width="26.69" height="8.8" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
 <text x="204.17" y="287.45" text-anchor="end" class="t-val" fill="#1f2937">0.96×</text>
 <rect x="217.23" y="290.25" width="19.14" height="8.8" rx="2" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
 <text x="211.73" y="298.25" text-anchor="end" class="t-val" fill="#ea580c">0.97×</text>
 <line x1="152" y1="306.5" x2="616" y2="306.5" stroke="#d1d5db" stroke-width="1"/>
-<text x="384.0" y="335.5" text-anchor="middle" class="t-axis">Efficiency Gain (EG) · &gt; 1.00× beats baseline at equal loss</text>
+<text x="384.0" y="335.5" text-anchor="middle" class="t-axis">Efficiency Gain</text>
 <text x="384.0" y="349.5" text-anchor="middle" class="t-note">Hollow bars denote equivalent baseline compute extrapolated outside the 1B–25B range.</text>
 </svg>

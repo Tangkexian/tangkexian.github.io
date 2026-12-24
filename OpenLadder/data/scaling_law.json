@@ -2,8 +2,6 @@
   "method": "Stage one: per-size four-decimal final IID, 1% window, unconstrained log-LR/log-GBS quadratic minimum. Stage two: equal-weight OLS of ln(GBS*) and ln(LR*) against ln(n).",
   "n_definition": "n=N/(1e9 parameters), using nominal model-size labels 1, 2.5, 5, 9 as before",
   "anchor_kind": "continuous independent quadratic minima; no GPU rounding, best-measured or bounded minimum substituted",
-  "snapshot_9B": "2026-11-30T17:29:14.142472+08:00",
-  "snapshot_1B_2p5B_5B": "2026-11-10T12:53:57.255761+08:00",
   "anchors": [
     {
       "model": "1B",

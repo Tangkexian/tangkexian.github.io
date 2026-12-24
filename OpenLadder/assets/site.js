@@ -526,6 +526,9 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   const replayBtn = document.getElementById('arch-replay-btn');
   const badgeEl = document.getElementById('arch-scale-badge');
   const layerCountEl = document.getElementById('arch-layer-count');
+  const layersValEl = document.getElementById('arch-val-layers');
+  const hiddenValEl = document.getElementById('arch-val-hidden');
+  const expertFfnValEl = document.getElementById('arch-val-expert-ffn');
   const maxLayers = Math.max(...scales.map(s => s.layers));
 
   let prevLayers = 0;
@@ -545,7 +548,10 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.archScale === scale)));
     chartBars.forEach(g => g.classList.toggle('is-active', g.dataset.archBar === scale));
     if (badgeEl) badgeEl.textContent = info.scale;
-    if (layerCountEl) layerCountEl.textContent = `${info.layers} / ${maxLayers} layers`;
+    if (layerCountEl) layerCountEl.textContent = `${info.layers} layers`;
+    if (layersValEl) layersValEl.textContent = String(info.layers);
+    if (hiddenValEl) hiddenValEl.textContent = String(info.hidden_size);
+    if (expertFfnValEl) expertFfnValEl.textContent = String(info.expert_ffn);
     const repeatEl = document.getElementById('arch-sssl-repeat');
     if (repeatEl) repeatEl.textContent = `×${info.layers / 4}`;
 
@@ -728,9 +734,9 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   let hasPlayed = false;
 
   const stepLabels = {
-    '1': 'Stage 1 of 3 · Quadratic Surfaces',
-    '2': 'Stage 2 of 3 · Power-Law Fits',
-    '3': 'Stage 3 of 3 · Rounded Baselines'
+    '1': 'Stage 1 - Quadratic Surfaces',
+    '2': 'Stage 2 - Power-Law Fits',
+    '3': 'Stage 3 - Rounded Baselines'
   };
 
   function clearTimers() {
@@ -959,11 +965,13 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     if (!info) return;
     tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.feKey === key)));
 
-    document.getElementById('fe-schematic').innerHTML = info.svg;
-    const cat = document.getElementById('fe-cat');
-    cat.textContent = info.category;
+    const schematicEl = document.getElementById('fe-schematic');
+    schematicEl.innerHTML = info.svg;
+    renderLatex(schematicEl);
     document.getElementById('fe-title').textContent = info.name;
-    document.getElementById('fe-summary').textContent = info.summary;
+    const summaryEl = document.getElementById('fe-summary');
+    summaryEl.textContent = info.summary;
+    renderLatex(summaryEl);
     const setupEl = document.getElementById('fe-setup');
     setupEl.innerHTML = `<strong>Setup:</strong> ${info.setup} (${info.cite_html})`;
     renderLatex(setupEl);
@@ -1174,23 +1182,15 @@ if (search) {
   });
   filterRuns();
 }
-const sweepSearch = document.getElementById('sweep-search');
-if (sweepSearch) {
-  sweepSearch.addEventListener('input', () => {
-    const value = sweepSearch.value.toLowerCase().trim();
-    document.querySelectorAll('#sweep-table tbody tr').forEach(row => {
-      row.hidden = !row.textContent.toLowerCase().includes(value);
-    });
-  });
-}
 
 (function initGpuHourEstimator() {
   const dataEl = document.getElementById('gpu-hour-data');
   const scaleSelect = document.getElementById('gpu-hour-scale');
   const gpuSelect = document.getElementById('gpu-hour-gpu');
   const flopsEl = document.getElementById('gpu-hour-flops');
+  const mfuEl = document.getElementById('gpu-hour-mfu');
   const resultEl = document.getElementById('gpu-hour-result');
-  if (!dataEl || !scaleSelect || !gpuSelect || !flopsEl || !resultEl) return;
+  if (!dataEl || !scaleSelect || !gpuSelect || !flopsEl || !mfuEl || !resultEl) return;
 
   const data = JSON.parse(dataEl.textContent);
   const scaleMap = new Map(data.scales.map(s => [s.id, s]));
@@ -1212,6 +1212,8 @@ if (sweepSearch) {
 
     const gpuHours = gpu.gpu_hours ? gpu.gpu_hours[scale.id] : null;
     flopsEl.textContent = scale.flops.toExponential(3);
+    mfuEl.textContent = `${gpu.mfu_percent[scale.id].toFixed(2)}%`;
+    mfuEl.title = scale.id === 'all' ? 'GPU-hour-weighted average' : '';
     resultEl.textContent = formatGpuHours(gpuHours, gpu.hour_decimals);
   }
 
