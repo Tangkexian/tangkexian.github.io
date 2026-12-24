@@ -977,8 +977,8 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     renderLatex(setupEl);
 
     const image = document.getElementById('feature-image');
-    image.src = `assets/eg_${key}.svg?v=2`;
-    image.alt = `${info.name} IID and OOD EG at 1B, 2.5B, and 5B.`;
+    image.src = `assets/eg_${key}.svg?v=3`;
+    image.alt = `${info.name} IID and OOD EG across evaluated scales.`;
     const fullLink = document.getElementById('feature-full');
     if (fullLink) fullLink.href = `assets/eg_${key}.svg`;
   }

@@ -1327,6 +1327,16 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .pill.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pill.primary:hover { background: #333333; }
 .download-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.download-groups { display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
+.download-group-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin: 0 0 8px;
+}
+.download-group .download-row { margin: 0; }
 .availability {
   padding: 10px 14px;
   border: 1px solid var(--line);
@@ -1372,12 +1382,10 @@ details.run:last-of-type { border-bottom: 1px solid var(--line); }
 .run[open] summary { background: var(--soft); }
 .run-body { padding: 8px 8px 10px; }
 .run-body h4 { font-size: 14.5px; margin: 20px 0 8px; }
-.run-body pre { max-height: 380px; font-size: 12px; }
 .run-id { color: var(--subtle); font-size: 12px; font-family: var(--mono); overflow-wrap: anywhere; margin-bottom: 10px; }
 .run-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .run-grid table { font-size: 12px; }
 .hidden { display: none !important; }
-.toggle-config { font-size: 13px; color: var(--link); cursor: pointer; margin-top: 8px; }
 
 /* ===== v2 Visual Blog Components (Training Farm-inspired) ===== */
 .tldr-box {

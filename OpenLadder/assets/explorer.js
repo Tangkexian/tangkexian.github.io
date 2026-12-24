@@ -2,7 +2,7 @@
  * Architecture:
  *   - DataProvider abstraction (StaticBinaryProvider by default; drop-in API provider ready)
  *   - 100% lossless bit-exact Float32 per-step binary trace decoder (XOR + 4-lane byte-unshuffle + gzip)
- *   - Instant preview tier for 185-run bulk aggregation + automatic full-res upgrade
+ *   - Instant preview tier for 194-run bulk aggregation + automatic full-res upgrade
  */
 (function () {
   'use strict';
@@ -220,11 +220,11 @@
   const TRACKS = {
     features: {
       label: 'Features',
-      scales: ['1B', '2.5B', '5B'],
+      scales: ['1B', '2.5B', '5B', '9B', '13B', '25B'],
       match: (r) => r.role === 'main_baseline' || r.role === 'main_feature',
       defaultScale: '1B',
       defaultXAxis: 'step',
-      emaForScale: (sc) => (sc === '1B' ? 0.9 : 0.92),
+      emaForScale: (sc) => (sc === '1B' ? 0.9 : ['9B', '13B', '25B'].includes(sc) ? 0.95 : 0.92),
       singleScale: true,
     },
     baselines: {
@@ -260,11 +260,15 @@
     main_1b: ['features', ['1B']],
     main_2p5b: ['features', ['2.5B']],
     main_5b: ['features', ['5B']],
+    main_9b: ['features', ['9B']],
+    main_13b: ['features', ['13B']],
+    main_25b: ['features', ['25B']],
     baselines_6: ['baselines', []],
     sweep_1b: ['sweeps', ['1B']],
     sweep_2p5b: ['sweeps', ['2.5B']],
     sweep_5b: ['sweeps', ['5B']],
     sweep_9b: ['sweeps', ['9B']],
+    all_194: ['all', []],
     all_185: ['all', []],
   };
 

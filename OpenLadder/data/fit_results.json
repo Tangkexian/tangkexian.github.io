@@ -1,22 +1,22 @@
 {
   "fits": {
     "iid": {
-      "E": 0.09579221546490346,
-      "A": 1.3712349353683049,
-      "alpha": 0.07066146623383257,
+      "E": 0.09579222176908685,
+      "A": 1.3712349289952368,
+      "alpha": 0.07066146655915564,
       "training_points": 6,
       "compute_min": 5.60131267246669e+18,
       "compute_max": 2.6187963362261724e+21,
-      "original_loss_rmse": 0.0012928679660329568
+      "original_loss_rmse": 0.001292867966033007
     },
     "ood": {
-      "E": 0.987614052213894,
-      "A": 0.7964826636658938,
-      "alpha": 0.13420046642376368,
+      "E": 0.9876140630502634,
+      "A": 0.7964826524168896,
+      "alpha": 0.13420046822371473,
       "training_points": 6,
       "compute_min": 5.60131267246669e+18,
       "compute_max": 2.6187963362261724e+21,
-      "original_loss_rmse": 0.0026849991017392906
+      "original_loss_rmse": 0.0026849991017393296
     }
   },
   "interior_validation": {
@@ -24,53 +24,53 @@
       "folds": [
         {
           "held_out_model": "2.5B",
-          "loss_prediction_error": 0.002632650889921262,
-          "relative_compute_error": 0.025577585902156752
+          "loss_prediction_error": 0.0026326509721723568,
+          "relative_compute_error": 0.025577586719935708
         },
         {
           "held_out_model": "5B",
-          "loss_prediction_error": 0.000976819079376856,
-          "relative_compute_error": 0.010283645639908467
+          "loss_prediction_error": 0.0009768187399279427,
+          "relative_compute_error": 0.010283642051587716
         },
         {
           "held_out_model": "9B",
-          "loss_prediction_error": -0.0030493743282342667,
-          "relative_compute_error": -0.03420842797228518
+          "loss_prediction_error": -0.0030493745415971496,
+          "relative_compute_error": -0.034208430404434775
         },
         {
           "held_out_model": "13B",
-          "loss_prediction_error": -0.0006372789349711194,
-          "relative_compute_error": -0.007589749419748326
+          "loss_prediction_error": -0.0006372789313506821,
+          "relative_compute_error": -0.0075897493866861065
         }
       ],
-      "original_loss_rmse": 0.0020970118297645563,
-      "rms_relative_compute_error_percent": 2.229230309332691
+      "original_loss_rmse": 0.0020970118933400666,
+      "rms_relative_compute_error_percent": 2.229230384431348
     },
     "ood": {
       "folds": [
         {
           "held_out_model": "2.5B",
-          "loss_prediction_error": -0.004980376497988548,
-          "relative_compute_error": -0.03950200869292608
+          "loss_prediction_error": -0.004980376352375027,
+          "relative_compute_error": -0.039502007575803466
         },
         {
           "held_out_model": "5B",
-          "loss_prediction_error": -0.0017623981218424234,
-          "relative_compute_error": -0.016808557923766343
+          "loss_prediction_error": -0.0017623974399954,
+          "relative_compute_error": -0.016808551466064747
         },
         {
           "held_out_model": "9B",
-          "loss_prediction_error": 0.0031903033999105546,
-          "relative_compute_error": 0.03685433838758412
+          "loss_prediction_error": 0.00319030343575899,
+          "relative_compute_error": 0.03685433879142286
         },
         {
           "held_out_model": "13B",
-          "loss_prediction_error": 0.005273864145650897,
-          "relative_compute_error": 0.0680859602733821
+          "loss_prediction_error": 0.005273864193673372,
+          "relative_compute_error": 0.06808596099141928
         }
       ],
-      "original_loss_rmse": 0.0040589985221681614,
-      "rms_relative_compute_error_percent": 4.426306743377524
+      "original_loss_rmse": 0.004058998426130652,
+      "rms_relative_compute_error_percent": 4.426306693165371
     }
   }
 }

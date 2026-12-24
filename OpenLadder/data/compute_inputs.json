@@ -450,9 +450,9 @@
     "ood_loss": 1.6270663738250732,
     "training_steps": 21744,
     "training_tokens": 79800827904,
-    "model_training_flops": null,
-    "optimizer_flops_estimate": null,
-    "total_training_flops_estimate": 4.16461284e+20
+    "model_training_flops": 4.09178528008164e+20,
+    "optimizer_flops_estimate": 7282756058744991744,
+    "total_training_flops_estimate": 4.16461284066909e+20
   },
   {
     "model": "9B",
@@ -463,9 +463,9 @@
     "ood_loss": 1.6187827587127686,
     "training_steps": 21744,
     "training_tokens": 79800827904,
-    "model_training_flops": null,
-    "optimizer_flops_estimate": null,
-    "total_training_flops_estimate": 4.17391294e+20
+    "model_training_flops": 4.10108530208192e+20,
+    "optimizer_flops_estimate": 7282763887826748096,
+    "total_training_flops_estimate": 4.173912940960188e+20
   },
   {
     "model": "9B",
@@ -476,9 +476,9 @@
     "ood_loss": 1.618045449256897,
     "training_steps": 21744,
     "training_tokens": 79800827904,
-    "model_training_flops": null,
-    "optimizer_flops_estimate": null,
-    "total_training_flops_estimate": 4.19757168e+20
+    "model_training_flops": 4.124743470486645e+20,
+    "optimizer_flops_estimate": 7282820697672782016,
+    "total_training_flops_estimate": 4.197571677463373e+20
   },
   {
     "model": "13B",
@@ -502,9 +502,9 @@
     "ood_loss": 1.5722452402114868,
     "training_steps": 23715,
     "training_tokens": 111901409280,
-    "model_training_flops": null,
-    "optimizer_flops_estimate": null,
-    "total_training_flops_estimate": 8.09085293e+20
+    "model_training_flops": 7.969575234765885e+20,
+    "optimizer_flops_estimate": 12127769918452944000,
+    "total_training_flops_estimate": 8.090852933950415e+20
   },
   {
     "model": "13B",
@@ -515,9 +515,9 @@
     "ood_loss": 1.562659740447998,
     "training_steps": 23715,
     "training_tokens": 111901409280,
-    "model_training_flops": null,
-    "optimizer_flops_estimate": null,
-    "total_training_flops_estimate": 8.10657555e+20
+    "model_training_flops": 7.985297740854235e+20,
+    "optimizer_flops_estimate": 12127780792464669180,
+    "total_training_flops_estimate": 8.106575548778882e+20
   },
   {
     "model": "13B",
@@ -528,9 +528,9 @@
     "ood_loss": 1.5595768690109253,
     "training_steps": 23715,
     "training_tokens": 111901409280,
-    "model_training_flops": null,
-    "optimizer_flops_estimate": null,
-    "total_training_flops_estimate": 8.14886127e+20
+    "model_training_flops": 8.027582669404226e+20,
+    "optimizer_flops_estimate": 12127859780676153660,
+    "total_training_flops_estimate": 8.148861267210987e+20
   },
   {
     "model": "25B",
@@ -544,5 +544,44 @@
     "model_training_flops": 2.583011017060526e+21,
     "optimizer_flops_estimate": 35785319165646419840,
     "total_training_flops_estimate": 2.6187963362261724e+21
+  },
+  {
+    "model": "25B",
+    "feature": "AttnRes",
+    "gbs": 400,
+    "learning_rate": 0.0016,
+    "iid_loss": 1.1752208471298218,
+    "ood_loss": 1.4910557270050049,
+    "training_steps": 31067,
+    "training_tokens": 203600691200,
+    "model_training_flops": 2.5846317942076704e+21,
+    "optimizer_flops_estimate": 36118667558790954240,
+    "total_training_flops_estimate": 2.6207504617664613e+21
+  },
+  {
+    "model": "25B",
+    "feature": "iHC",
+    "gbs": 400,
+    "learning_rate": 0.0016,
+    "iid_loss": 1.1652742624282837,
+    "ood_loss": 1.4823031425476074,
+    "training_steps": 31067,
+    "training_tokens": 203600691200,
+    "model_training_flops": 2.5887134994245715e+21,
+    "optimizer_flops_estimate": 36118687092985509020,
+    "total_training_flops_estimate": 2.624832186517557e+21
+  },
+  {
+    "model": "25B",
+    "feature": "mHC",
+    "gbs": 400,
+    "learning_rate": 0.0016,
+    "iid_loss": 1.1654882431030273,
+    "ood_loss": 1.4815229177474976,
+    "training_steps": 31067,
+    "training_tokens": 203600691200,
+    "model_training_flops": 2.599265522220227e+21,
+    "optimizer_flops_estimate": 36118829075155285180,
+    "total_training_flops_estimate": 2.6353843512953825e+21
   }
 ]

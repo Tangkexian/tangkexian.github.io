@@ -134,7 +134,7 @@
       <path class="hl-rung-side" d="M583.9 124.6 h7 l8.9 35.7 h-8Z" fill="url(#promo-hatch)"/>
       <path class="hl-rung-bar" d="M583.9 123.6 h5.1 L597.3 159.3 h-5.8Z" fill="white"/>
     </g>
-<g class="hl-rung-bar-group hl-rung-disabled" data-rung-bar-scale="25B"
+<g class="hl-rung-bar-group hl-rung-enabled" data-rung-bar-scale="25B"
           stroke="#272521" stroke-width="1.3" stroke-linejoin="round">
       <path class="hl-rung-side" d="M675.2 136.3 h7 l14.8 28.1 h-8Z" fill="url(#promo-hatch)"/>
       <path class="hl-rung-bar" d="M675.2 135.3 h5.1 L694.5 163.4 h-5.8Z" fill="white"/>
@@ -223,18 +223,18 @@
 <path class="hl-rung-icon" transform="translate(15 182)" d="M0 11V6h2.6v5z M4.4 11V3h2.6v8z M8.8 11V0h2.6v11z" fill="#ea580c"/>
   </g>
 </g>
-<g class="hl-rung hl-rung-disabled" data-rung-scale="25B" data-rung-enabled="false"
+<g class="hl-rung hl-rung-enabled" data-rung-scale="25B" data-rung-enabled="true"
     transform="translate(693.0,0)" >
-  <title>25B (A2.04B) baseline complete — feature results pending</title>
+  <title>Hover or click to view 25B (A2.04B) results</title>
   <rect class="hl-rung-hit" x="-39" y="129.3" width="78" height="88.7" fill="transparent"/>
   <circle class="hl-rung-anchor-top" cx="-14.8" cy="135.3" r=".5" fill="transparent"/>
 
   <g class="hl-rung-caption" style="--spread: 131.2px">
     <circle class="hl-rung-anchor-bot" cy="218" r=".5" fill="transparent"/>
-    <rect class="hl-rung-pill" x="-34.5" y="177" width="69" height="41" rx="7" fill="white" stroke="none" stroke-width="1.35"/>
-    <text class="hl-rung-label" x="0" y="194" text-anchor="middle" fill="#272521">25B</text>
+    <rect class="hl-rung-pill" x="-34.5" y="177" width="69" height="41" rx="7" fill="#fff8f3" stroke="#ea580c" stroke-width="1.35"/>
+    <text class="hl-rung-label" x="-8" y="194" text-anchor="middle" fill="#272521">25B</text>
     <text class="hl-rung-active" y="210" text-anchor="middle" fill="#5a5753">A2.04B</text>
-
+<path class="hl-rung-icon" transform="translate(15 182)" d="M0 11V6h2.6v5z M4.4 11V3h2.6v8z M8.8 11V0h2.6v11z" fill="#ea580c"/>
   </g>
 </g>
   </g>

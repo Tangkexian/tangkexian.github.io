@@ -162,9 +162,9 @@
       "scale": "25B",
       "active_label": "A2.04B",
       "tokens": "203.6B tokens",
-      "enabled": false,
+      "enabled": true,
       "chart": "assets/ladder_eg_25B.svg",
-      "subtitle": "25B-A2.04B baseline only. Feature comparisons pending."
+      "subtitle": "IID and OOD EG for 3 methods (mHC, iHC, AttnRes) vs. 25B-A2.04B baseline"
     }
   ]
 }
