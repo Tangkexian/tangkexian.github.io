@@ -378,12 +378,12 @@
     const cs = getComputedStyle(document.documentElement);
     return {
       bg: cs.getPropertyValue('--exp-chart-bg').trim() || '#ffffff',
-      grid: cs.getPropertyValue('--exp-grid').trim() || '#eceff4',
-      axis: cs.getPropertyValue('--exp-axis').trim() || '#94a3b8',
-      ink: cs.getPropertyValue('--exp-ink').trim() || '#16181d',
-      muted: cs.getPropertyValue('--exp-muted').trim() || '#525966',
-      crosshair: cs.getPropertyValue('--exp-crosshair').trim() || '#64748b',
-      accent: cs.getPropertyValue('--exp-accent').trim() || '#c2410c',
+      grid: cs.getPropertyValue('--exp-grid').trim() || '#ebebeb',
+      axis: cs.getPropertyValue('--exp-axis').trim() || '#909090',
+      ink: cs.getPropertyValue('--exp-ink').trim() || '#0f0f0f',
+      muted: cs.getPropertyValue('--exp-muted').trim() || '#606060',
+      crosshair: cs.getPropertyValue('--exp-crosshair').trim() || '#606060',
+      accent: cs.getPropertyValue('--exp-accent').trim() || '#2d68ff',
       mono: cs.getPropertyValue('--exp-mono').trim() || 'monospace',
     };
   }
@@ -855,8 +855,8 @@
         const rw = Math.min(left + plotW, Math.max(xA, xB)) - rx;
         const ry = isBox ? Math.max(top, Math.min(yA, yB)) : top;
         const rh = isBox ? Math.min(top + plotH, Math.max(yA, yB)) - ry : plotH;
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
-        ctx.strokeStyle = 'rgba(37, 99, 235, 0.72)';
+        ctx.fillStyle = 'rgba(45, 104, 255, 0.14)';
+        ctx.strokeStyle = 'rgba(45, 104, 255, 0.72)';
         ctx.lineWidth = 1;
         ctx.fillRect(rx, ry, rw, rh);
         ctx.strokeRect(rx + 0.5, ry + 0.5, Math.max(0, rw - 1), Math.max(0, rh - 1));

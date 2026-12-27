@@ -228,13 +228,14 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
 
     const stageRect = stage.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    const cardW = Math.min(680, stageRect.width - 32);
+    const cardW = Math.min(960, stageRect.width - 24);
+    const estH = (cardW - 32) * 0.3565 + 26;
     const cloudCenterX = btnRect.left + btnRect.width / 2 - stageRect.left;
-    const left = Math.max(16, Math.min(stageRect.width - cardW - 16, cloudCenterX - cardW / 2));
-    const top = Math.min(stageRect.height - 245, btnRect.bottom - stageRect.top + 8);
+    const left = Math.max(12, Math.min(stageRect.width - cardW - 12, cloudCenterX - cardW / 2));
+    const top = Math.max(8, Math.min(stageRect.height - estH - 8, btnRect.bottom - stageRect.top + 8));
 
     cloudPreview.style.left = `${left.toFixed(1)}px`;
-    cloudPreview.style.top = `${Math.max(12, top).toFixed(1)}px`;
+    cloudPreview.style.top = `${top.toFixed(1)}px`;
     cloudPreview.classList.add('is-visible');
     cloudPreview.setAttribute('aria-hidden', 'false');
   }
@@ -260,10 +261,10 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
 
     const stageRect = stage.getBoundingClientRect();
     const rRect = rungEl.getBoundingClientRect();
-    const cardW = Math.min(490, stageRect.width - 32);
+    const cardW = Math.min(680, stageRect.width - 24);
     const rungCenterX = rRect.left + rRect.width / 2 - stageRect.left;
-    const left = Math.max(16, Math.min(stageRect.width - cardW - 16, rungCenterX - cardW / 2));
-    const top = Math.max(8, Math.min(rRect.top - stageRect.top - 278, 12));
+    const left = Math.max(12, Math.min(stageRect.width - cardW - 12, rungCenterX - cardW / 2));
+    const top = Math.max(6, Math.min(rRect.top - stageRect.top - 400, 10));
 
     cloudPreview.style.left = `${left.toFixed(1)}px`;
     cloudPreview.style.top = `${top.toFixed(1)}px`;
@@ -337,7 +338,7 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
       if (trigger) {
         const selectedTab = detailPane.querySelector('[aria-pressed="true"]');
         (selectedTab || closeBtn)?.focus({ preventScroll: true });
-        if (window.matchMedia('(max-width: 820px)').matches) {
+        if (window.matchMedia('(max-width: 600px)').matches) {
           const reveal = () => {
             if (activeMode !== mode || activeKey !== key || !stage.getClientRects().length) return;
             const rect = detailPane.getBoundingClientRect();
@@ -977,7 +978,7 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     renderLatex(setupEl);
 
     const image = document.getElementById('feature-image');
-    image.src = `assets/eg_${key}.svg?v=3`;
+    image.src = `assets/eg_${key}.svg?v=6`;
     image.alt = `${info.name} IID and OOD EG across evaluated scales.`;
     const fullLink = document.getElementById('feature-full');
     if (fullLink) fullLink.href = `assets/eg_${key}.svg`;
@@ -995,12 +996,14 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   const span = cfg.max - cfg.min;
   const zero = cfg.zero;
   const order = cfg.order;
+  const rowsEl = root.querySelector('.rep-rows');
   const stepBtns = [...root.querySelectorAll('[data-rep-btn]')];
   const rowBtns = [...root.querySelectorAll('[data-rep-row]')];
   const chartRows = [...root.querySelectorAll('.rep-chart-row')];
   const statusEl = document.getElementById('rep-status-pill');
   const noteEl = document.getElementById('rep-takeaway');
   const replayBtn = document.getElementById('rep-replay');
+  const fitKeys = ['g1', 'c4', 'c8', 'en', 'math', 'zh', 'sci'];
 
   let currentIdx = 0;
   let timer = null;
@@ -1009,6 +1012,81 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
 
   function fmt(v) {
     return `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(4)}`;
+  }
+
+  function fitBarLabels() {
+    if (!rowsEl) return;
+    fitKeys.forEach(k => rowsEl.removeAttribute(`data-fit-${k}`));
+    rowsEl.classList.remove('is-short-hdr', 'has-abbreviated');
+
+    const tiers = {};
+    fitKeys.forEach(key => {
+      const sample = rowsEl.querySelector(`[data-rep-key="${key}"]`);
+      if (!sample || sample.clientWidth <= 0) return;
+      const spans = [...sample.querySelectorAll('.rep-t')].sort(
+        (a, b) => Number(a.dataset.tier) - Number(b.dataset.tier)
+      );
+      if (!spans.length) return;
+      let activeIdx = spans.findIndex(sp => window.getComputedStyle(sp).display !== 'none');
+      if (activeIdx < 0) activeIdx = 0;
+
+      const maxW = sample.clientWidth - 4;
+      while (activeIdx < spans.length - 1 && spans[activeIdx].getBoundingClientRect().width > maxW) {
+        activeIdx += 1;
+        rowsEl.setAttribute(`data-fit-${key}`, String(spans[activeIdx].dataset.tier));
+      }
+      tiers[key] = Number(spans[activeIdx].dataset.tier);
+    });
+
+    const hdrOther = rowsEl.querySelector('.rep-hdr-other');
+    const hdrFull = rowsEl.querySelector('.rep-hdr-full');
+    if (hdrOther && hdrFull && hdrOther.clientWidth > 0 && window.getComputedStyle(hdrFull).display !== 'none') {
+      if (hdrFull.getBoundingClientRect().width > hdrOther.clientWidth - 4) {
+        rowsEl.classList.add('is-short-hdr');
+      }
+    }
+
+    const abbreviated = (tiers.en >= 2) || (tiers.math >= 1) || (tiers.zh >= 2) || (tiers.sci >= 1);
+    rowsEl.classList.toggle('has-abbreviated', abbreviated);
+  }
+
+  function fitChartLabels() {
+    chartRows.forEach(row => {
+      const track = row.querySelector('.rep-chart-track');
+      const lbl = row.querySelector('[data-rep-lbl]');
+      if (!track || !lbl || !row.dataset.barLeft) return;
+      const trackW = track.clientWidth;
+      if (trackW <= 0) return;
+
+      const left = parseFloat(row.dataset.barLeft);
+      const w = parseFloat(row.dataset.barWidth);
+      const isPos = row.dataset.barPos === '1';
+      const lblW = lbl.offsetWidth;
+      const gap = trackW < 240 ? 3 : (trackW < 280 ? 4 : 6);
+
+      if (!isPos) {
+        const barLeftPx = (left / 100) * trackW;
+        const barWidthPx = (w / 100) * trackW;
+        const inside = (barLeftPx - lblW - gap < 4) && (barWidthPx >= lblW + 10);
+        lbl.classList.toggle('is-inside', inside);
+        lbl.style.left = `${left.toFixed(3)}%`;
+      } else {
+        lbl.classList.remove('is-inside');
+        const barRightPct = left + w;
+        const barRightPx = (barRightPct / 100) * trackW;
+        if (barRightPx + gap + lblW > trackW - 2) {
+          const clampedPx = Math.max(4, trackW - lblW - gap - 2);
+          lbl.style.left = `${((clampedPx / trackW) * 100).toFixed(3)}%`;
+        } else {
+          lbl.style.left = `${barRightPct.toFixed(3)}%`;
+        }
+      }
+    });
+  }
+
+  function syncResponsive() {
+    fitBarLabels();
+    fitChartLabels();
   }
 
   function applySetting(setting) {
@@ -1047,6 +1125,10 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
       const left = isPos ? zero : zero - w;
       const lblLeft = isPos ? zero + w : left;
 
+      row.dataset.barLeft = String(left);
+      row.dataset.barWidth = String(w);
+      row.dataset.barPos = isPos ? '1' : '0';
+
       bar.style.left = `${left.toFixed(3)}%`;
       bar.style.width = `${w.toFixed(3)}%`;
       bar.classList.toggle('is-pos', isPos);
@@ -1061,6 +1143,8 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
       const featKey = suite === 'iid' ? 'feat_iid' : 'feat_ood';
       row.title = `${sc} ${suite.toUpperCase()} (${setting}): Baseline ${entry[baseKey].toFixed(4)} vs. Engram ${entry[featKey].toFixed(4)} (${fmt(v)})`;
     });
+
+    fitChartLabels();
   }
 
   function stopLoop() {
@@ -1112,6 +1196,23 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   });
 
   applySetting(order[0]);
+  syncResponsive();
+
+  if ('ResizeObserver' in window) {
+    let layoutRaf = null;
+    new ResizeObserver(() => {
+      if (!layoutRaf) {
+        layoutRaf = window.requestAnimationFrame(() => {
+          layoutRaf = null;
+          syncResponsive();
+        });
+      }
+    }).observe(root);
+  }
+  window.addEventListener('resize', syncResponsive);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncResponsive);
+  }
 
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {

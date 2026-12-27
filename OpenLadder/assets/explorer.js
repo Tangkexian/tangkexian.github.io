@@ -11,10 +11,10 @@
   const DATA_BASE = document.documentElement.dataset.explorerBase || 'data/explorer';
 
   const PALETTE = [
-    '#2563eb', '#dc2626', '#16a34a', '#d97706', '#9333ea',
-    '#0891b2', '#e11d48', '#4f46e5', '#0d9488', '#ea580c',
-    '#65a30d', '#7c3aed', '#0284c7', '#db2777', '#b45309',
-    '#059669', '#6366f1', '#be123c', '#0e7490', '#a16207',
+    '#2d68ff', '#00baff', '#edbf3d', '#009657', '#8568db',
+    '#d86357', '#2695ac', '#e5790c', '#625cf3', '#52d357',
+    '#f47b8d', '#2e81e5', '#8db01d', '#efa4c1', '#cc5229',
+    '#30d2d3', '#56794c', '#fd573d', '#58a2d2', '#8887ae',
   ];
 
   const FULL_RES_AUTO_LIMIT = 36;
