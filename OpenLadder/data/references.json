@@ -2,6 +2,14 @@
   "verified_on": "2026-12-05",
   "sources": [
     {
+      "id": "smollm2",
+      "authors": "Allal, L. B., Lozhkov, A., Bakouch, E., et al.",
+      "year": "2025",
+      "title": "SmolLM2: When Smol Goes Big — Data-Centric Training of a Small Language Model",
+      "venue": "arXiv:2502.02737",
+      "url": "https://arxiv.org/abs/2502.02737"
+    },
+    {
       "id": "polar_express",
       "authors": "Amsel, N., Persson, D., Musco, C., & Gower, R. M.",
       "year": "2025",
@@ -16,6 +24,14 @@
       "title": "Establishing Task Scaling Laws via Compute-Efficient Model Ladders",
       "venue": "arXiv:2412.04403",
       "url": "https://arxiv.org/abs/2412.04403"
+    },
+    {
+      "id": "pythia",
+      "authors": "Biderman, S., Schoelkopf, H., Anthony, Q., et al.",
+      "year": "2023",
+      "title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+      "venue": "ICML 2023 / arXiv:2304.01373",
+      "url": "https://arxiv.org/abs/2304.01373"
     },
     {
       "id": "lr_horizons",
@@ -48,6 +64,14 @@
       "title": "Language models scale reliably with over-training and on downstream tasks",
       "venue": "arXiv:2403.08540",
       "url": "https://arxiv.org/abs/2403.08540"
+    },
+    {
+      "id": "olmo",
+      "authors": "Groeneveld, D., Beltagy, I., Walsh, P., et al.",
+      "year": "2024",
+      "title": "OLMo: Accelerating the Science of Language Models",
+      "venue": "arXiv:2402.00838",
+      "url": "https://arxiv.org/abs/2402.00838"
     },
     {
       "id": "marin",
@@ -106,6 +130,14 @@
       "url": "https://arxiv.org/abs/2607.24653"
     },
     {
+      "id": "puro2b",
+      "authors": "Luo, K., Cui, J., Yin, Y., et al.",
+      "year": "2026",
+      "title": "Puro-2B: Poor Lab’s Qwen2-1.5B Trained on RTX 5090 within $5090",
+      "venue": "arXiv:2608.27370",
+      "url": "https://arxiv.org/abs/2608.27370"
+    },
+    {
       "id": "datadecide",
       "authors": "Magnusson, I., Tai, N., Bogin, B., et al.",
       "year": "2025",
@@ -136,6 +168,14 @@
       "title": "Megatron-Core MoE Documentation: Quantile Balancing",
       "venue": "GitHub repository",
       "url": "https://github.com/NVIDIA/Megatron-LM/blob/main/megatron/core/transformer/moe/README.md"
+    },
+    {
+      "id": "openrsi",
+      "authors": "OpenRSI Foundation",
+      "year": "2026",
+      "title": "OpenRSI Index",
+      "venue": "GitHub repository",
+      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index"
     },
     {
       "id": "gated_attention",

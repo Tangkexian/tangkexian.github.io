@@ -16,7 +16,7 @@
 </defs>
 <rect x="0" y="0" width="640" height="232" fill="#ffffff"/>
 <text x="16" y="23" class="t-title">Efficiency Gain over the 13B Baseline</text>
-<text x="16" y="40" class="t-sub">13B-A1.12B, 111.9B tokens, 8.1×10²⁰ FLOPs</text>
+<text x="16" y="40" class="t-sub">13B-A1.12B, 111.9B tokens, 8.1×10²⁰ FLOPs · top 3 methods scaled up</text>
 <rect x="504" y="13" width="11" height="11" rx="2" fill="#334e68"/>
 <text x="520" y="22.5" class="t-leg">IID</text>
 <rect x="556" y="13" width="11" height="11" rx="2" fill="#2d68ff"/>

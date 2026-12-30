@@ -208,6 +208,16 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     }
   }
 
+  function getScaleLabelTop(stageRect) {
+    const pills = stage.querySelectorAll('.hl-rung-pill');
+    let minTop = Infinity;
+    pills.forEach(el => {
+      const top = el.getBoundingClientRect().top - stageRect.top;
+      if (Number.isFinite(top) && top > 0 && top < minTop) minTop = top;
+    });
+    return Number.isFinite(minTop) ? minTop : stageRect.height - 140;
+  }
+
   function showCloudPreview(btn) {
     if (!cloudPreview || !cloudPreviewImg || stage.dataset.state === 'expanded') return;
     const feat = featureMap.get(btn.dataset.featureKey);
@@ -220,7 +230,8 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     clouds.forEach(c => c.classList.toggle('is-hovered', c === btn));
     setRungHighlight(null);
 
-    if (cloudPreviewImg.getAttribute('src') !== feat.chart) {
+    const sameSrc = cloudPreviewImg.getAttribute('src') === feat.chart;
+    if (!sameSrc) {
       cloudPreviewImg.src = feat.chart;
     }
     cloudPreviewImg.alt = `${feat.label} IID and OOD Efficiency Gain across 1B, 2.5B, and 5B`;
@@ -228,12 +239,26 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
 
     const stageRect = stage.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    const cardW = Math.min(960, stageRect.width - 24);
-    const estH = (cardW - 32) * 0.3565 + 26;
+    const topPad = 8;
+    const bottomGap = 14;
+    const padX = 30;
+    const padY = 24;
+    const labelTop = getScaleLabelTop(stageRect);
+    const maxCardH = Math.max(120, labelTop - topPad - bottomGap);
+    const maxImgH = Math.max(92, maxCardH - padY);
+    const aspectHW = (sameSrc && cloudPreviewImg.complete && cloudPreviewImg.naturalWidth > 0)
+      ? (cloudPreviewImg.naturalHeight / cloudPreviewImg.naturalWidth)
+      : (305.025312 / 855.708125);
+    const maxWByHeight = Math.floor(maxImgH / aspectHW) + padX;
+    const cardW = Math.max(240, Math.min(740, stageRect.width - 24, maxWByHeight));
+    const estH = (cardW - padX) * aspectHW + padY;
     const cloudCenterX = btnRect.left + btnRect.width / 2 - stageRect.left;
     const left = Math.max(12, Math.min(stageRect.width - cardW - 12, cloudCenterX - cardW / 2));
-    const top = Math.max(8, Math.min(stageRect.height - estH - 8, btnRect.bottom - stageRect.top + 8));
+    const maxTop = Math.max(topPad, labelTop - estH - bottomGap);
+    const top = Math.max(topPad, Math.min(maxTop, btnRect.bottom - stageRect.top + 8));
 
+    cloudPreview.style.width = `${cardW.toFixed(1)}px`;
+    cloudPreview.style.setProperty('--hl-preview-max-img-h', `${maxImgH.toFixed(1)}px`);
     cloudPreview.style.left = `${left.toFixed(1)}px`;
     cloudPreview.style.top = `${top.toFixed(1)}px`;
     cloudPreview.classList.add('is-visible');
@@ -253,7 +278,8 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     clouds.forEach(c => c.classList.remove('is-hovered'));
     setRungHighlight(scale);
 
-    if (cloudPreviewImg.getAttribute('src') !== info.chart) {
+    const sameSrc = cloudPreviewImg.getAttribute('src') === info.chart;
+    if (!sameSrc) {
       cloudPreviewImg.src = info.chart;
     }
     cloudPreviewImg.alt = `${info.scale} feature Efficiency Gain relative to baseline`;
@@ -261,11 +287,29 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
 
     const stageRect = stage.getBoundingClientRect();
     const rRect = rungEl.getBoundingClientRect();
-    const cardW = Math.min(680, stageRect.width - 24);
+    const topPad = 6;
+    const bottomGap = 14;
+    const padX = 30;
+    const padY = 22;
+    const labelTop = getScaleLabelTop(stageRect);
+    const maxCardH = Math.max(120, labelTop - topPad - bottomGap);
+    const maxImgH = Math.max(96, maxCardH - padY);
+    const fallbackAspect = (scale === '1B' || scale === '2.5B' || scale === '5B')
+      ? (362 / 640)
+      : (232 / 640);
+    const aspectHW = (sameSrc && cloudPreviewImg.complete && cloudPreviewImg.naturalWidth > 0)
+      ? (cloudPreviewImg.naturalHeight / cloudPreviewImg.naturalWidth)
+      : fallbackAspect;
+    const maxWByHeight = Math.floor(maxImgH / aspectHW) + padX;
+    const cardW = Math.max(240, Math.min(680, stageRect.width - 24, maxWByHeight));
+    const estH = (cardW - padX) * aspectHW + padY;
     const rungCenterX = rRect.left + rRect.width / 2 - stageRect.left;
     const left = Math.max(12, Math.min(stageRect.width - cardW - 12, rungCenterX - cardW / 2));
-    const top = Math.max(6, Math.min(rRect.top - stageRect.top - 400, 10));
+    const maxTop = Math.max(topPad, labelTop - estH - bottomGap);
+    const top = Math.max(topPad, Math.min(maxTop, rRect.top - stageRect.top - estH - 10));
 
+    cloudPreview.style.width = `${cardW.toFixed(1)}px`;
+    cloudPreview.style.setProperty('--hl-preview-max-img-h', `${maxImgH.toFixed(1)}px`);
     cloudPreview.style.left = `${left.toFixed(1)}px`;
     cloudPreview.style.top = `${top.toFixed(1)}px`;
     cloudPreview.classList.add('is-visible');
@@ -974,12 +1018,19 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     summaryEl.textContent = info.summary;
     renderLatex(summaryEl);
     const setupEl = document.getElementById('fe-setup');
-    setupEl.innerHTML = `<strong>Setup:</strong> ${info.setup} (${info.cite_html})`;
+    setupEl.innerHTML = `<strong>Setup:</strong> ${info.setup}`;
     renderLatex(setupEl);
 
     const image = document.getElementById('feature-image');
-    image.src = `assets/eg_${key}.svg?v=6`;
+    image.src = `assets/eg_${key}.svg?v=7`;
     image.alt = `${info.name} IID and OOD EG across evaluated scales.`;
+    const captionEl = document.getElementById('feature-caption');
+    if (captionEl) {
+      const tail = info.has_extrapolated
+        ? ', and hollow markers denote extrapolated values.'
+        : '.';
+      captionEl.innerHTML = `<span class="fig-label">Figure 1.</span> IID and OOD EG across evaluated scales. The dashed line denotes baseline efficiency (1.00×)${tail}`;
+    }
     const fullLink = document.getElementById('feature-full');
     if (fullLink) fullLink.href = `assets/eg_${key}.svg`;
   }
@@ -1253,27 +1304,171 @@ if (tocLinks.length) {
 }
 const search = document.getElementById('run-search');
 if (search) {
+  const runsSection = document.getElementById('runs');
   const scale = document.getElementById('run-scale');
   const feature = document.getElementById('run-feature');
   const track = document.getElementById('run-track');
+  const pageSizeSelect = document.getElementById('run-page-size');
+  const runCountEl = document.getElementById('run-count');
+  const noResultsEl = document.getElementById('no-results');
+  const runListEl = document.getElementById('run-list');
+  const topPagerEl = document.getElementById('run-pager-top');
+  const bottomPagerEl = document.getElementById('run-pager-bottom');
   const records = [...document.querySelectorAll('details.run')];
-  function filterRuns() {
-    const term = search.value.toLowerCase().trim();
-    let count = 0;
-    records.forEach(record => {
-      const visible = (!scale.value || record.dataset.scale === scale.value) &&
-        (!feature.value || record.dataset.feature === feature.value) &&
-        (!track.value || record.dataset.track === track.value) &&
-        (!term || record.dataset.search.toLowerCase().includes(term));
-      record.classList.toggle('hidden', !visible);
-      if (visible) count++;
-    });
-    document.getElementById('run-count').textContent = `${count} of ${records.length} completed runs`;
-    document.getElementById('no-results').hidden = count > 0;
+
+  let matched = records;
+  let currentPage = 1;
+
+  function getPageSize() {
+    if (!pageSizeSelect || pageSizeSelect.value === 'all') return Infinity;
+    const n = Number(pageSizeSelect.value);
+    return Number.isFinite(n) && n > 0 ? n : 10;
   }
-  [search,scale,feature,track].forEach(control => control.addEventListener('input', filterRuns));
+
+  function buildPageTokens(page, totalPages) {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const pages = new Set([1, totalPages, page - 1, page, page + 1]);
+    if (page <= 3) { pages.add(2); pages.add(3); pages.add(4); }
+    if (page >= totalPages - 2) {
+      pages.add(totalPages - 3);
+      pages.add(totalPages - 2);
+      pages.add(totalPages - 1);
+    }
+    const sorted = [...pages].filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+    const tokens = [];
+    for (let i = 0; i < sorted.length; i++) {
+      if (i > 0 && sorted[i] - sorted[i - 1] > 1) tokens.push('…');
+      tokens.push(sorted[i]);
+    }
+    return tokens;
+  }
+
+  function makePageBtn(label, targetPage, { active = false, disabled = false, scrollTop = false, ariaLabel = null } = {}) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'page-btn' + (active ? ' is-active' : '');
+    btn.textContent = label;
+    if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+    if (active) btn.setAttribute('aria-current', 'page');
+    btn.disabled = disabled;
+    if (!disabled && !active) {
+      btn.addEventListener('click', () => {
+        currentPage = targetPage;
+        renderPage();
+        if (scrollTop && runsSection && runsSection.getBoundingClientRect().top < 72) {
+          runsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+    return btn;
+  }
+
+  function renderPagers(totalPages) {
+    const showPagers = matched.length > 0 && totalPages > 1;
+    if (topPagerEl) {
+      topPagerEl.innerHTML = '';
+      topPagerEl.hidden = !showPagers;
+      if (showPagers) {
+        topPagerEl.appendChild(makePageBtn('‹', currentPage - 1, { disabled: currentPage <= 1, ariaLabel: 'Previous page' }));
+        const info = document.createElement('span');
+        info.className = 'page-info';
+        info.textContent = `${currentPage} / ${totalPages}`;
+        topPagerEl.appendChild(info);
+        topPagerEl.appendChild(makePageBtn('›', currentPage + 1, { disabled: currentPage >= totalPages, ariaLabel: 'Next page' }));
+      }
+    }
+    if (bottomPagerEl) {
+      bottomPagerEl.innerHTML = '';
+      bottomPagerEl.hidden = !showPagers;
+      if (showPagers) {
+        bottomPagerEl.appendChild(makePageBtn('← Prev', currentPage - 1, { disabled: currentPage <= 1, scrollTop: true, ariaLabel: 'Previous page' }));
+        for (const tok of buildPageTokens(currentPage, totalPages)) {
+          if (tok === '…') {
+            const ell = document.createElement('span');
+            ell.className = 'page-ellipsis';
+            ell.textContent = '…';
+            ell.setAttribute('aria-hidden', 'true');
+            bottomPagerEl.appendChild(ell);
+          } else {
+            bottomPagerEl.appendChild(makePageBtn(String(tok), tok, { active: tok === currentPage, scrollTop: true, ariaLabel: `Page ${tok}` }));
+          }
+        }
+        bottomPagerEl.appendChild(makePageBtn('Next →', currentPage + 1, { disabled: currentPage >= totalPages, scrollTop: true, ariaLabel: 'Next page' }));
+      }
+    }
+  }
+
+  function renderPage() {
+    const pageSize = getPageSize();
+    const total = matched.length;
+    const totalPages = total === 0 ? 1 : (pageSize === Infinity ? 1 : Math.ceil(total / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start = pageSize === Infinity ? 0 : (currentPage - 1) * pageSize;
+    const end = pageSize === Infinity ? total : Math.min(total, start + pageSize);
+    const visibleSet = new Set(matched.slice(start, end));
+
+    records.forEach(record => {
+      record.classList.toggle('hidden', !visibleSet.has(record));
+    });
+
+    const filtered = total !== records.length;
+    if (total === 0) {
+      runCountEl.textContent = `0 of ${records.length} completed runs`;
+    } else if (filtered) {
+      runCountEl.textContent = `Showing ${start + 1}–${end} of ${total} matching runs (${records.length} total)`;
+    } else {
+      runCountEl.textContent = `Showing ${start + 1}–${end} of ${records.length} completed runs`;
+    }
+    noResultsEl.hidden = total > 0;
+    if (runListEl) runListEl.hidden = total === 0;
+    renderPagers(totalPages);
+  }
+
+  function filterRuns({ resetPage = true } = {}) {
+    const term = search.value.toLowerCase().trim();
+    matched = records.filter(record => {
+      const tracks = (record.dataset.track || '').split(' ');
+      return (!scale.value || record.dataset.scale === scale.value) &&
+        (!feature.value || record.dataset.feature === feature.value) &&
+        (!track.value || tracks.includes(track.value)) &&
+        (!term || record.dataset.search.toLowerCase().includes(term));
+    });
+    if (resetPage) currentPage = 1;
+    renderPage();
+  }
+
+  function focusHashRun() {
+    const id = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!id) return;
+    const target = records.find(r => r.id === id);
+    if (!target) return;
+    if (!matched.includes(target)) {
+      [search, scale, feature, track].forEach(control => { control.value = ''; });
+      matched = records;
+    }
+    const idx = matched.indexOf(target);
+    const pageSize = getPageSize();
+    currentPage = pageSize === Infinity ? 1 : Math.floor(idx / pageSize) + 1;
+    renderPage();
+    target.open = true;
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+  }
+
+  [search, scale, feature, track].forEach(control => control.addEventListener('input', () => filterRuns()));
+  if (pageSizeSelect) {
+    pageSizeSelect.addEventListener('change', () => {
+      currentPage = 1;
+      renderPage();
+    });
+  }
   document.getElementById('reset-filters').addEventListener('click', () => {
-    [search,scale,feature,track].forEach(control => { control.value = ''; });
+    [search, scale, feature, track].forEach(control => { control.value = ''; });
     filterRuns();
   });
   document.getElementById('expand-runs').addEventListener('click', () => {
@@ -1281,7 +1476,9 @@ if (search) {
     const expand = visible.some(r => !r.open);
     visible.forEach(r => { r.open = expand; });
   });
+  window.addEventListener('hashchange', focusHashRun);
   filterRuns();
+  focusHashRun();
 }
 
 (function initGpuHourEstimator() {

@@ -516,7 +516,7 @@
     }
     const raw = rawHash || rawQuery;
     if (!raw) {
-      applyTrackScale('features', ['1B'], false);
+      applyTrackScale('features', ['1B'], false, true);
       return;
     }
     const p = new URLSearchParams(raw);
@@ -527,7 +527,7 @@
     if (p.has('track') && TRACKS[p.get('track')]) {
       const scParam = p.get('scale') || p.get('sc');
       const scales = scParam ? scParam.split(',').filter(Boolean) : null;
-      applyTrackScale(p.get('track'), scales, false);
+      applyTrackScale(p.get('track'), scales, false, true);
       return;
     }
     if (p.has('run')) {
@@ -561,7 +561,7 @@
         if (manifest.runs[idx]) state.selectedIds.add(manifest.runs[idx].id);
       }
     } else {
-      applyTrackScale('features', ['1B'], false);
+      applyTrackScale('features', ['1B'], false, true);
     }
 
     if (p.has('q')) state.search = p.get('q');
@@ -589,7 +589,7 @@
     }
   }
 
-  function applyTrackScale(trackId, explicitScales = null, triggerRender = true) {
+  function applyTrackScale(trackId, explicitScales = null, triggerRender = true, applyDefaults = false) {
     const cfg = TRACKS[trackId] || TRACKS.features;
     state.track = TRACKS[trackId] ? trackId : 'features';
 
@@ -611,15 +611,17 @@
     state.selectedIds = new Set(runs.map((r) => r.id));
     state.search = '';
     state.groupBy = 'none';
-    state.xAxis = cfg.defaultXAxis;
-    state.smoothAlgo = 'ema';
-    const primaryScale = [...state.scales][0] || cfg.defaultScale;
-    state.smoothParam = cfg.emaForScale(primaryScale);
-    state.skipSteps = 200;
-    state.globalXRange = null;
-    state.cardOverrides.clear();
-    state.deltaMode = 'off';
-    state.deltaRefId = null;
+    if (applyDefaults) {
+      state.xAxis = cfg.defaultXAxis;
+      state.smoothAlgo = 'ema';
+      const primaryScale = [...state.scales][0] || cfg.defaultScale;
+      state.smoothParam = cfg.emaForScale(primaryScale);
+      state.skipSteps = 200;
+      state.globalXRange = null;
+      state.cardOverrides.clear();
+      state.deltaMode = 'off';
+      state.deltaRefId = null;
+    }
 
     if (triggerRender) {
       syncControlsFromState();
@@ -630,7 +632,7 @@
 
   function applyPreset(presetId, triggerRender = true) {
     const mapped = PRESET_TO_TRACK[presetId] || PRESET_TO_TRACK.main_1b;
-    applyTrackScale(mapped[0], mapped[1], triggerRender);
+    applyTrackScale(mapped[0], mapped[1], triggerRender, true);
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -1735,7 +1737,6 @@
       { key: 'grad_norm_max', label: 'Max Grad Norm', get: (r) => r.grad_norm_max, fmt: (v) => v.toFixed(3) },
       { key: 'eg_iid', label: 'EG IID', higherBetter: true, get: (r) => r.eg_iid, fmt: (v) => (v == null ? '—' : `${v.toFixed(3)}×`) },
       { key: 'eg_ood', label: 'EG OOD', higherBetter: true, get: (r) => r.eg_ood, fmt: (v) => (v == null ? '—' : `${v.toFixed(3)}×`) },
-      { key: 'dclm_core', label: 'DCLM Core', higherBetter: true, get: (r) => r.dclm_core, fmt: (v) => (v == null ? '—' : (v * 100).toFixed(2)) },
     ];
   }
 
@@ -1845,7 +1846,6 @@
     grad_norm_max: { label: 'Max Grad Norm', get: (r) => r.grad_norm_max },
     eg_iid: { label: 'Efficiency Gain (IID)', get: (r) => r.eg_iid },
     eg_ood: { label: 'Efficiency Gain (OOD)', get: (r) => r.eg_ood },
-    dclm_core: { label: 'DCLM Core Score', get: (r) => r.dclm_core },
   };
 
   function renderScatterView() {
@@ -1963,16 +1963,6 @@
         html += `<tr><td class="is-left" title="${esc(valKeys[i])}">${esc(mInfo ? mInfo.label : valKeys[i])}</td>${arr
           .map((v) => `<td>${v.toFixed(5)}</td>`)
           .join('')}<td class="${delta < 0 ? 'is-neg' : 'is-pos'}">${delta >= 0 ? '+' : ''}${delta.toFixed(5)}</td></tr>`;
-      }
-      html += `</tbody></table></div></div>`;
-    }
-
-    // DCLM Core if present
-    if (run.benchmark && run.benchmark.tasks) {
-      html += `<div><h3>DCLM Core Benchmark (Score: ${(run.benchmark.DCLM_Core_v2 * 100).toFixed(2)}, step ${run.benchmark.checkpoint_step})</h3>
-        <div class="exp-table-wrap" style="max-height:240px"><table class="exp-table"><thead><tr><th>Task</th><th>Shots</th><th>Acc %</th><th>Centered</th></tr></thead><tbody>`;
-      for (const [task, info] of Object.entries(run.benchmark.tasks)) {
-        html += `<tr><td class="is-left">${esc(task)}</td><td>${info.fewshot}</td><td>${info.accuracy_percent.toFixed(2)}</td><td>${info.centered_accuracy.toFixed(4)}</td></tr>`;
       }
       html += `</tbody></table></div></div>`;
     }
