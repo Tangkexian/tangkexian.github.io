@@ -1697,16 +1697,17 @@
       };
     };
 
+    const domainColLabels = { english: 'English', chinese: 'Chinese', coding: 'Code', math: 'Math', stem: 'Science' };
     if (state.tableColGroup === 'id_domains') {
       return [
         valCol('validation/id/average_loss', 'IID Avg'),
-        ...['english', 'chinese', 'coding', 'math', 'stem'].map((d) => valCol(`validation/id/domain/${d}/loss`, `ID ${d.toUpperCase()}`)),
+        ...['english', 'chinese', 'coding', 'math', 'stem'].map((d) => valCol(`validation/id/domain/${d}/loss`, `IID ${domainColLabels[d]}`)),
       ];
     }
     if (state.tableColGroup === 'ood_domains') {
       return [
         valCol('validation/ood/average_loss', 'OOD Avg'),
-        ...['english', 'chinese', 'coding', 'math', 'stem'].map((d) => valCol(`validation/ood/domain/${d}/loss`, `OOD ${d.toUpperCase()}`)),
+        ...['english', 'chinese', 'coding', 'math', 'stem'].map((d) => valCol(`validation/ood/domain/${d}/loss`, `OOD ${domainColLabels[d]}`)),
       ];
     }
     if (state.tableColGroup === 'id_sources') {

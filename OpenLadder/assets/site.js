@@ -804,7 +804,7 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   let hasPlayed = false;
 
   const stepLabels = isZh ? {
-    '1': '阶段 1 · 按规模分别拟合二次曲面',
+    '1': '阶段 1 · 规模内拟合二次曲面',
     '2': '阶段 2 · 跨规模拟合 power law',
     '3': '阶段 3 · Batch size 取整'
   } : {
