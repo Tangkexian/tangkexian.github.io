@@ -262,12 +262,17 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     const stageRect = stage.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
     const topPad = 8;
-    const bottomGap = 14;
+    const bottomPad = 12;
+    const gap = 10;
     const padX = 30;
     const padY = 24;
-    const labelTop = getScaleLabelTop(stageRect);
-    const maxCardH = Math.max(120, labelTop - topPad - bottomGap);
-    const maxImgH = Math.max(92, maxCardH - padY);
+    const btnTop = btnRect.top - stageRect.top;
+    const btnBottom = btnRect.bottom - stageRect.top;
+    const spaceBelow = stageRect.height - bottomPad - (btnBottom + gap);
+    const spaceAbove = (btnTop - gap) - topPad;
+    const placeAbove = spaceBelow < 150 && spaceAbove > spaceBelow;
+    const availH = Math.max(120, placeAbove ? spaceAbove : spaceBelow);
+    const maxImgH = Math.max(92, availH - padY);
     const aspectHW = (sameSrc && cloudPreviewImg.complete && cloudPreviewImg.naturalWidth > 0)
       ? (cloudPreviewImg.naturalHeight / cloudPreviewImg.naturalWidth)
       : (305.025312 / 855.708125);
@@ -276,8 +281,9 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     const estH = (cardW - padX) * aspectHW + padY;
     const cloudCenterX = btnRect.left + btnRect.width / 2 - stageRect.left;
     const left = Math.max(12, Math.min(stageRect.width - cardW - 12, cloudCenterX - cardW / 2));
-    const maxTop = Math.max(topPad, labelTop - estH - bottomGap);
-    const top = Math.max(topPad, Math.min(maxTop, btnRect.bottom - stageRect.top + 8));
+    const top = placeAbove
+      ? Math.max(topPad, btnTop - gap - estH)
+      : btnBottom + gap;
 
     cloudPreview.style.width = `${cardW.toFixed(1)}px`;
     cloudPreview.style.setProperty('--hl-preview-max-img-h', `${maxImgH.toFixed(1)}px`);
