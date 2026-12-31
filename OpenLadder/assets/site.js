@@ -1,4 +1,14 @@
 /* The site is buildless and works from both HTTP and a local file. */
+const isZh = document.documentElement.lang === 'zh-CN';
+
+// Update the actual link so opening it in a new tab also preserves the anchor.
+const languageSwitch = document.getElementById('language-switch');
+if (languageSwitch) {
+  const syncAnchor = () => { languageSwitch.hash = location.hash; };
+  syncAnchor();
+  window.addEventListener('hashchange', syncAnchor);
+}
+
 function renderLatex(root) {
   if (typeof renderMathInElement !== 'function' || !root) return;
   renderMathInElement(root, {
@@ -57,6 +67,18 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   detailPane.inert = true;
   const params = new URLSearchParams(window.location.search);
   const isEditMode = params.get('edit') === '1';
+
+  function featureAlt(feat) {
+    return isZh
+      ? `${feat.label} 在各规模上的 IID 和 OOD Efficiency Gain`
+      : `${feat.label} IID and OOD Efficiency Gain across 1B, 2.5B, and 5B`;
+  }
+
+  function scaleAlt(info) {
+    return isZh
+      ? `${info.scale} 各方法相对于 baseline 的 Efficiency Gain`
+      : `${info.scale} feature Efficiency Gain relative to baseline`;
+  }
 
   function updateGuides() {
     const stageRect = stage.getBoundingClientRect();
@@ -234,7 +256,7 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     if (!sameSrc) {
       cloudPreviewImg.src = feat.chart;
     }
-    cloudPreviewImg.alt = `${feat.label} IID and OOD Efficiency Gain across 1B, 2.5B, and 5B`;
+    cloudPreviewImg.alt = featureAlt(feat);
     cloudPreview.classList.remove('is-scale-preview');
 
     const stageRect = stage.getBoundingClientRect();
@@ -282,7 +304,7 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     if (!sameSrc) {
       cloudPreviewImg.src = info.chart;
     }
-    cloudPreviewImg.alt = `${info.scale} feature Efficiency Gain relative to baseline`;
+    cloudPreviewImg.alt = scaleAlt(info);
     cloudPreview.classList.add('is-scale-preview');
 
     const stageRect = stage.getBoundingClientRect();
@@ -366,14 +388,14 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
       const info = rungMap.get(activeScale);
       if (info && info.chart) {
         chartImg.src = info.chart;
-        chartImg.alt = `${info.scale} feature Efficiency Gain relative to baseline`;
+        chartImg.alt = scaleAlt(info);
         chartLink.href = info.chart;
       }
     } else if (activeMode === 'feature') {
       const feat = featureMap.get(activeFeature);
       if (feat && feat.chart) {
         chartImg.src = feat.chart;
-        chartImg.alt = `${feat.label} IID and OOD Efficiency Gain across 1B, 2.5B, and 5B`;
+        chartImg.alt = featureAlt(feat);
         chartLink.href = feat.chart;
       }
     }
@@ -546,8 +568,8 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
         const payload = JSON.stringify(config, null, 2);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(payload).then(() => {
-            exportBtn.textContent = 'Copied!';
-            window.setTimeout(() => { exportBtn.textContent = 'Copy config JSON'; }, 1400);
+            exportBtn.textContent = isZh ? '已复制！' : 'Copied!';
+            window.setTimeout(() => { exportBtn.textContent = isZh ? '复制配置 JSON' : 'Copy config JSON'; }, 1400);
           });
         }
       });
@@ -593,7 +615,7 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.archScale === scale)));
     chartBars.forEach(g => g.classList.toggle('is-active', g.dataset.archBar === scale));
     if (badgeEl) badgeEl.textContent = info.scale;
-    if (layerCountEl) layerCountEl.textContent = `${info.layers} layers`;
+    if (layerCountEl) layerCountEl.textContent = `${info.layers} ${isZh ? '层' : 'layers'}`;
     if (layersValEl) layersValEl.textContent = String(info.layers);
     if (hiddenValEl) hiddenValEl.textContent = String(info.hidden_size);
     if (expertFfnValEl) expertFfnValEl.textContent = String(info.expert_ffn);
@@ -618,7 +640,10 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
         const labelHtml = isFirst
           ? '<span class="sssl-d">S</span><span>S</span><span>S</span><span class="sssl-l">L</span>'
           : '<span>S</span><span>S</span><span>S</span><span class="sssl-l">L</span>';
-        const title = isFirst
+        const title = isZh ? (isFirst
+          ? `第 ${start + 1}–${end} 层：第 1 层 Dense FFN (S)，第 2–4 层 MoE (S, S, L)`
+          : `第 ${start + 1}–${end} 层：MoE FFN，SSSL Attention（3× sliding window 512 + 1× full）`
+        ) : isFirst
           ? `Layers ${start + 1}–${end}: Layer 1 Dense FFN (S), Layers 2–4 MoE (S, S, L)`
           : `Layers ${start + 1}–${end}: MoE FFN, SSSL attention (3× Sliding 512 + 1× Full)`;
         pill = `<span class="${bcls}"${delay} title="${title}">${labelHtml}</span>`;
@@ -778,7 +803,11 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   let timers = [];
   let hasPlayed = false;
 
-  const stepLabels = {
+  const stepLabels = isZh ? {
+    '1': '阶段 1 · 按规模分别拟合二次曲面',
+    '2': '阶段 2 · 跨规模拟合 power law',
+    '3': '阶段 3 · Batch size 取整'
+  } : {
     '1': 'Stage 1 - Quadratic Surfaces',
     '2': 'Stage 2 - Power-Law Fits',
     '3': 'Stage 3 - Rounded Baselines'
@@ -911,7 +940,12 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
   let userPaused = false;
   let inView = false;
 
-  const labels = {
+  const labels = isZh ? {
+    '1': '第 1/4 步 · 拟合 baseline power law',
+    '2': '第 2/4 步 · 标出新方法实验点',
+    '3': '第 3/4 步 · 等 loss 投影',
+    '4': '第 4/4 步 · 计算 Efficiency Gain (EG)'
+  } : {
     '1': 'Step 1 of 4 · Baseline Power-Law Fit',
     '2': 'Step 2 of 4 · Plot Feature Run',
     '3': 'Step 3 of 4 · Equal-Loss Projection',
@@ -1018,18 +1052,21 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
     summaryEl.textContent = info.summary;
     renderLatex(summaryEl);
     const setupEl = document.getElementById('fe-setup');
-    setupEl.innerHTML = `<strong>Setup:</strong> ${info.setup}`;
+    setupEl.replaceChildren(setupEl.querySelector('strong'), `${isZh ? '' : ' '}${info.setup}`);
     renderLatex(setupEl);
 
     const image = document.getElementById('feature-image');
     image.src = `assets/eg_${key}.svg?v=7`;
-    image.alt = `${info.name} IID and OOD EG across evaluated scales.`;
+    image.alt = isZh ? `${info.name} 在各规模上的 IID 和 OOD EG。` : `${info.name} IID and OOD EG across evaluated scales.`;
     const captionEl = document.getElementById('feature-caption');
     if (captionEl) {
-      const tail = info.has_extrapolated
-        ? ', and hollow markers denote extrapolated values.'
-        : '.';
-      captionEl.innerHTML = `<span class="fig-label">Figure 1.</span> IID and OOD EG across evaluated scales. The dashed line denotes baseline efficiency (1.00×)${tail}`;
+      const caption = isZh
+        ? '各评测规模上的 IID 与 OOD EG。虚线表示 baseline 计算效率（1.00×）'
+        : 'IID and OOD EG across evaluated scales. The dashed line denotes baseline efficiency (1.00×)';
+      const tail = isZh
+        ? (info.has_extrapolated ? '，空心标记表示外推值。' : '。')
+        : (info.has_extrapolated ? ', and hollow markers denote extrapolated values.' : '.');
+      captionEl.replaceChildren(captionEl.querySelector('.fig-label'), ` ${caption}${tail}`);
     }
     const fullLink = document.getElementById('feature-full');
     if (fullLink) fullLink.href = `assets/eg_${key}.svg`;
@@ -1192,7 +1229,9 @@ document.querySelectorAll('.hero-ladder-stage').forEach(function initHeroLadder(
 
       const baseKey = suite === 'iid' ? 'base_iid' : 'base_ood';
       const featKey = suite === 'iid' ? 'feat_iid' : 'feat_ood';
-      row.title = `${sc} ${suite.toUpperCase()} (${setting}): Baseline ${entry[baseKey].toFixed(4)} vs. Engram ${entry[featKey].toFixed(4)} (${fmt(v)})`;
+      row.title = isZh
+        ? `${sc} ${suite.toUpperCase()}（${stepBtns[idx].textContent}）：Baseline ${entry[baseKey].toFixed(4)}，Engram ${entry[featKey].toFixed(4)}（收益 ${fmt(v)}）`
+        : `${sc} ${suite.toUpperCase()} (${setting}): Baseline ${entry[baseKey].toFixed(4)} vs. Engram ${entry[featKey].toFixed(4)} (${fmt(v)})`;
     });
 
     fitChartLabels();
@@ -1601,7 +1640,7 @@ if (search) {
     tip.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
     tip.querySelector('.bl-tip-scale').textContent = scale;
     tip.querySelector('.bl-tip-loss').textContent = `Loss: ${pt.loss}`;
-    tip.querySelector('.bl-tip-meta').textContent = `FLOPs: ${pt.flops} · Fit: ${pt.fit}`;
+    tip.querySelector('.bl-tip-meta').textContent = `FLOPs: ${pt.flops} · ${isZh ? '拟合' : 'Fit'}: ${pt.fit}`;
     tip.setAttribute('visibility', 'visible');
   }
 

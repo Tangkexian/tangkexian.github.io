@@ -60,7 +60,7 @@
 <text x="371.49" y="154.95" text-anchor="start" class="t-val" fill="#334e68">1.18×</text>
 <rect x="236.36" y="157.75" width="69.50" height="8.8" rx="2" fill="#2d68ff"/>
 <text x="311.36" y="165.75" text-anchor="start" class="t-val" fill="#2d68ff">1.10×</text>
-<text x="140" y="187.25" text-anchor="end" class="t-feat">Loop</text>
+<text x="140" y="187.25" text-anchor="end" class="t-feat">Loop (SMELT)</text>
 <rect x="236.36" y="173.45" width="40.22" height="8.8" rx="2" fill="#334e68"/>
 <text x="282.09" y="181.45" text-anchor="start" class="t-val" fill="#334e68">1.06×</text>
 <rect x="236.36" y="184.25" width="44.49" height="8.8" rx="2" fill="#2d68ff"/>
@@ -80,7 +80,7 @@
 <text x="227.71" y="260.95" text-anchor="end" class="t-val" fill="#334e68">1.00×</text>
 <rect x="231.21" y="263.75" width="5.15" height="8.8" rx="2" fill="#2d68ff"/>
 <text x="225.71" y="271.75" text-anchor="end" class="t-val" fill="#2d68ff">0.99×</text>
-<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express (8)</text>
+<text x="140" y="293.25" text-anchor="end" class="t-feat">Polar Express</text>
 <rect x="231.46" y="279.45" width="4.90" height="8.8" rx="2" fill="#334e68"/>
 <text x="225.96" y="287.45" text-anchor="end" class="t-val" fill="#334e68">0.99×</text>
 <rect x="219.05" y="290.25" width="17.32" height="8.8" rx="2" fill="#2d68ff"/>

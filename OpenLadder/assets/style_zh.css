@@ -1,0 +1,38 @@
+/* Only loaded by the Simplified Chinese article. */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+
+.article :is(h1, h2, h3, h4, .lede) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+.article > p, .article > section > p, .drawer-body, .tldr-box {
+  line-height: 1.85;
+}
+
+.pillar-top strong, .qa-q-text, .qa-message, .fe-copy {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.article .fig-label { white-space: nowrap; }
+.article .references { line-height: 1.72; }
+
+/* A rotated grid-wide arrow must not cover the adjacent stage buttons. */
+.pipe-arrow { pointer-events: none; justify-self: center; width: 18px; }
+.bl-panel { min-width: 0; }
+.bl-fit-params, .arch-chart-head strong { white-space: normal; }
+.arch-chart-head { flex-wrap: wrap; gap: 2px 6px; }
+.arch-legend-col span, .arch-sssl-unit-bars .u-bar { white-space: normal; }
+.arch-legend-col b { flex-shrink: 0; }
+
+@media (max-width: 480px) {
+  .arch-chart-head { flex-direction: column; }
+  .arch-chart-head strong { font-size: 12px; }
+  .arch-chart-card { padding: 8px; }
+  .arch-sssl-unit { padding: 5px 4px; }
+  .arch-sssl-unit-bars .u-bar { padding-inline: 3px; gap: 3px; }
+}
